@@ -2,7 +2,7 @@
 2. Open a securityShepherd core mysql instance (root / CowSaysMoo)
 2. Run the following procude, filling in the fields
 
-call moduleCreate('<theModuleName>', 'lesson/challenge', '<moduleCategory>', 'theModuleSolution');
+call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', 'theModuleSolution');
 
 2. Copy the levelTemplate.jsp in OwaspSecurityShepherdExposed/jsp
 3. Fill out as much information as you can
