@@ -4,6 +4,10 @@
 
 call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', 'theModuleSolution');
 
+moduleCategory - Defined by user but groups together levels.
+
+theModuleSolution - hard coded expected result or null with no single quotes.
+
 2. Copy the levelTemplate.jsp in OwaspSecurityShepherdExposed/jsp
 3. Fill out as much information as you can
 3. Be careful of double quotes. Because you are populating double quote encapsulated strings.
