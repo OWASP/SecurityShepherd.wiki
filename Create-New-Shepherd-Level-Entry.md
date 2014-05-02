@@ -2,10 +2,11 @@
 2. Open a securityShepherd core mysql instance (root / CowSaysMoo)
 2. Run the following procude, filling in the fields
 
-call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', 'theModuleSolution');
+call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', 'theModuleSolution', true/false);
 
 moduleCategory - Defined by user but groups together levels.
 theModuleSolution - hard coded expected result or null with no single quotes.
+true/false - Is the key hardcoed or not?
 
 2. The procedure will return a hash and the stored moduleSolution. If you left it as null this is now the answer for your module. Make note of the Hash - referred to as level hash
 2. Open the levelTemplate.jsp in OwaspSecurityShepherdExposed/jsp
