@@ -16,7 +16,7 @@ true/false - Is the key hardcoed or not?
 9. If there is a downloadable associated with the level, archive it and put the archive in a folder named levelHash
 10. Run this SQL command to generate an insert statement to put in the core database script (Changing the ? with the levelHash)
 
-SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleType, moduleCategory, moduleResult, moduleHash, moduleStatus, incrementalRank, scoreValue, scoreBonus) VALUES ('", moduleId, "', '", moduleName, "', 'lesson', 'ctf', '", moduleResult, "', '", moduleHash, "', 'closed', '", scoreValue, "', '", incrementalRank, "', '5');") FROM modules WHERE moduleHash = '?';
+SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleType, moduleCategory, moduleResult, moduleHash, moduleStatus, incrementalRank, scoreValue, scoreBonus, hardcodedKey) VALUES ('", moduleId, "', '", moduleName, "', '", moduleType,"', '", moduleCategory,"', '", moduleResult, "', '", moduleHash, "', 'open', '", incrementalRank, "', '", scoreValue, "', '5', ", hardcodedKey,");") FROM modules WHERE moduleHash = '?';
 
 14. Add the outputted INSERT command from the Create Level function you ran on Shepherd  to the SecurityShepherdCore/database/coreSchema.sql file in the HSS git repo. Review the statement first. Make sure it is valid. And make sure you add where the rest of the inserts are there for modules 
 15. You may need to check the uniquness of your new line's module id. this process will have to be fixed
