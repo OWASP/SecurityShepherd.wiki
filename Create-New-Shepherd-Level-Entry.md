@@ -2,7 +2,7 @@
 2. Open a securityShepherd core mysql instance (root / CowSaysMoo)
 2. Run the following procude, filling in the fields
 
-call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', 'theModuleSolution', true/false);
+call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', true/false, 'theModuleSolution');
 
 moduleCategory - Defined by user but groups together levels.
 theModuleSolution - hard coded expected result or null with no single quotes.
