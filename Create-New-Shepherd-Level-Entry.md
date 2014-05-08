@@ -22,4 +22,4 @@ SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleType, moduleCate
 15. You may need to check the uniquness of your new line's module id. this process will have to be fixed
 15. Push your updates and your level will be live when the Exposed Server is redeployed
 
-**It is recommended that you test your level on your local deployment. To set up your local instance of shepherd follow [these steps](https://github.com/honeyn3t/internal/wiki/Setup-Local-Shepherd). To test your level you will need to run the SQL command you added to the masterSchema.sql on your MySQL server**
+**It is recommended that you test your level on your local deployment. To set up your local instance of shepherd follow [these steps](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Local-Shepherd). To test your level you will need to run the SQL command you added to the masterSchema.sql on your MySQL server**
