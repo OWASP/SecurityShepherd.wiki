@@ -6,11 +6,7 @@ To manually create your Security Shepherd server in windows, follow the followin
 4. Extract the Security Shepherd Manual Pack
 5. Copy the sql files extracted from the pack to the bin directory of MySql
 6. Open MySql from the command line (eg: mySqlBinDirectory/mysql -u root -p ) 
-7. Type the following commands to execute the Shepherd Manual Pack SQL files;
-
-source core.sql
-source exposedSchema.sql
-
+7. Type the following commands to execute the Shepherd Manual Pack SQL files; _**source core.sql; source exposedSchema.sql;**_
 8. Open the webapps directory of your Tomcat instance
 9. Delete any directories that are there already
 10. Move the WAR files from the Shepherd Manual Pack into the webapps folder of Tomcat
