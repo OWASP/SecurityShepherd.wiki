@@ -4,7 +4,7 @@
 
 > apt-get install -y openssh-server
 
-1. Run the following (Use "CowSaysMoo" for MySqlRoot pass); 
+- Run the following (Use "CowSaysMoo" for MySqlRoot pass); 
 > sudo apt-get update -y  
 > sudo apt-get install -y python-software-properties  
 > sudo add-apt-repository -y ppa:webupd8team/java  
