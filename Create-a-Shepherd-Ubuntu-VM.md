@@ -23,7 +23,22 @@
 > sudo rm -rf *  
 > sudo mv -v ~/ROOT.war ./ 
 > echo "MySql Password...:   
-> mysql -u root -e "source newCore.sql" --force -p  
+> mysql -u root -e "source coreSchema.sql" --force -p  
 > echo "MySql Password..."  
-> mysql -u root -e "source exposedSchema.sql" --force -p  
+> mysql -u root -e "source moduleSchemas.sql" --force -p 
+> sudo -i 
+> echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7  
+> echo "AUTHBIND=yes" >> /etc/default/tomcat7  
 
+1. If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
+
+> <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" />   
+
+1. Then you'll need to run these commands to make Tomcat work on port 80
+
+> sudo -i  
+> touch /etc/authbind/byport/80  
+> chmod 500 /etc/authbind/byport/80  
+> chown tomcat7 /etc/authbind/byport/80  
+
+1. Done
