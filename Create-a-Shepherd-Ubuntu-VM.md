@@ -1,12 +1,19 @@
-1. Make a Ubuntu Server VM with default settings (Avoid LVM)
-1. Ensure the VM has a NAT Network Adapter (For Internets) and an Host-Only/Bridged adapter (For SSHing). You may need to update the interfaces file to have both adapters utilised by the OS
-1. Install OpenSSH and then ssh in with Putty so you don't have to deal with a VM Console
+- Make a Ubuntu Server VM with default settings (Avoid LVM)
+- Ensure the VM has a NAT Network Adapter (For Internets) and an Host-Only/Bridged adapter (For SSHing). You may need to update the interfaces file to have both adapters utilised by the OS
+- Install OpenSSH and then ssh in with Putty so you don't have to deal with a VM Console
 
 > apt-get install -y openssh-server
 
-1. Run the following (Use "CowSaysMoo" for MySqlRoot pass); > sudo apt-get update -y  > sudo apt-get install -y python-software-properties  > sudo add-apt-repository -y ppa:webupd8team/java  > sudo apt-get update -y  > sudo apt-get install -y oracle-java7-installer  > sudo apt-get install -y tomcat7 tomcat7-admin mysql-server-5.5  
-1. Transfer the ROOT.war and SQL files from a Shepherd Manual Pack Download to the VM's ~ directory via Filezilla or some sFTP application
-1. Run the following
+1. Run the following (Use "CowSaysMoo" for MySqlRoot pass); 
+> sudo apt-get update -y  
+> sudo apt-get install -y python-software-properties  
+> sudo add-apt-repository -y ppa:webupd8team/java  
+> sudo apt-get update -y  
+> sudo apt-get install -y oracle-java7-installer  
+> sudo apt-get install -y tomcat7 tomcat7-admin mysql-server-5.5  
+
+- Transfer the ROOT.war and SQL files from a Shepherd Manual Pack Download to the VM's ~ directory via Filezilla or some sFTP application
+- Run the following
 
 > sudo apt-get install -y dos2unix  
 > sudo dos2unix *.sql  
@@ -22,15 +29,15 @@
 > echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7  
 > echo "AUTHBIND=yes" >> /etc/default/tomcat7  
 
-1. If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
+- If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
 
 > <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" />   
 
-1. Then you'll need to run these commands to make Tomcat work on port 80
+- Then you'll need to run these commands to make Tomcat work on port 80
 
 > sudo -i  
 > touch /etc/authbind/byport/80  
 > chmod 500 /etc/authbind/byport/80  
 > chown tomcat7 /etc/authbind/byport/80  
 
-1. Done
+- Done
