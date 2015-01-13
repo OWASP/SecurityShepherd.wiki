@@ -6,9 +6,9 @@
 
 1. Run the following;
 
-> sudo apt-get update -y 
-> sudo apt-get install -y python-software-properties 
-> sudo add-apt-repository -y ppa:webupd8team/java 
-> sudo apt-get update -y 
-> sudo apt-get install -y oracle-java7-installer 
-> sudo apt-get install -y tomcat7 tomcat7-admin mysql-server-5.5
+> sudo apt-get update -y  
+> sudo apt-get install -y python-software-properties  
+> sudo add-apt-repository -y ppa:webupd8team/java  
+> sudo apt-get update -y  
+> sudo apt-get install -y oracle-java7-installer  
+> sudo apt-get install -y tomcat7 tomcat7-admin mysql-server-5.5 
