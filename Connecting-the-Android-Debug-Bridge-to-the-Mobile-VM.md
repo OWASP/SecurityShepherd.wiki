@@ -1,4 +1,4 @@
-## # Installing an APK
+**Installing an APK**
 
 Ensure the VM is running in bridged mode.
 
