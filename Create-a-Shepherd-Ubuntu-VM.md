@@ -21,6 +21,7 @@
 > cd /var/lib/tomcat7/webapps/  
 > sudo rm -rf *  
 > sudo mv -v ~/ROOT.war ./  
+> cd ~  
 > echo "MySql Password...:"  
 > mysql -u root -e "source coreSchema.sql" --force -p  
 > echo "MySql Password..."  
