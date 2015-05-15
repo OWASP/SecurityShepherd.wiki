@@ -15,20 +15,19 @@
 - Transfer the ROOT.war and SQL files from a Shepherd Manual Pack Download to the VM's ~ directory via Filezilla or some sFTP application
 - Run the following
 
-> sudo apt-get install -y dos2unix
-> sudo dos2unix *.sql
-> sudo chmod 775 *.war
-> cd /var/lib/tomcat7/webapps/
-> sudo rm -rf *
-> sudo mv -v ~/ROOT.war ./
-> echo "MySql Password...:
-> mysql -u root -e "source coreSchema.sql" --force -p
-> echo "MySql Password..."
-> mysql -u root -e "source moduleSchemas.sql" --force -p
-> sudo -i
-> echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7
+> sudo apt-get install -y dos2unix  
+> sudo dos2unix *.sql  
+> sudo chmod 775 *.war  
+> cd /var/lib/tomcat7/webapps/  
+> sudo rm -rf *  
+> sudo mv -v ~/ROOT.war ./  
+> echo "MySql Password...:  
+> mysql -u root -e "source coreSchema.sql" --force -p  
+> echo "MySql Password..."  
+> mysql -u root -e "source moduleSchemas.sql" --force -p  
+> sudo -i  
+> echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7  
 > echo "AUTHBIND=yes" >> /etc/default/tomcat7  
-
 - If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
 
 > <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" />   
