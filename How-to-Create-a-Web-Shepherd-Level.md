@@ -15,7 +15,7 @@ Every level in Security Shepherd needs a .jsp page. This page tells a user what 
 1. Open the directory "owaspSecurityShepherd\SecurityShepherdCore\src\jsp" in your local git repository  
 2. Open the WebLevelTemplate.jsp or MobileLevelTemplate.jsp file, depending on which you are making  
 3. Fill in the `levelName` parameter. This will be the name shown in the page and what will be entered into the logs as players access it.  
-4. You must go to the [Create a Level Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/) wiki page to get the `levelHash` parameter information  
+4. You must go to the [Create a Level Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry) wiki page to get the `levelHash` parameter information  
 5. You can fill in the level information in the `levelBlurb` parameter if you like, or you can go down to the "contentDiv" \<div\> element to write your own HTML.  
 6. If your .jsp is going to call a Controller on the web server, you can uncomment the form/javascript examples on how to do so starting at line 69 (This is unlikely to be necessary if you are making a mobile level)  
 7. If calling a Servlet, Take note of what URL you are defining the javascript ajax call. You will need to use this in the servlet\-mapping stage  
