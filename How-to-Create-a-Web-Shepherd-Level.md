@@ -20,7 +20,7 @@ Every level in Security Shepherd needs a .jsp page. This page tells a user what 
 6. If your .jsp is going to call a Controller on the web server, you can uncomment the form/javascript examples on how to do so starting at line 69 (This is unlikely to be necessary if you are making a mobile level)  
 7. If calling a Servlet, Take note of what URL you are defining the javascript ajax call. You will need to use this in the servlet-mapping stage  
 8. When you have completed the view, save the file as the levelHash you recovered from step 4 and put it in the Challenge or Lesson directory depending on which you have defined in step 4.  
-
+     
 # How to Make a Controller  
 The controller of a level is the brain of a level. This is most likely going to be the logic which the users will be attempting to exploit. To create this, use the following steps;  
 1. Open the Directory owaspSecurityShepherd\SecurityShepherdCore\src\servlets\module  
@@ -33,11 +33,34 @@ The controller of a level is the brain of a level. This is most likely going to 
 8. Once you have finished coding and your logic is sound, open the owaspSecurityShepherd\SecurityShepherdCore\site\WEB-INF directory  
 9. Add the following infrormation to the XML file, updating the levelhash to the module level hash, ServletClassName to the servlet class name and "challenges" to "lessons" if necessary;   
 
->>>> \<servlet\>  
->>>> 	\<servlet-name\>/challenges/levelhash\</servlet-name\>  
->>>> 	\<servlet-class\>servlets.module.challenge.ServletClassName\</servlet-class\>  
->>>> \</servlet\>  
->>>> 	\<servlet-mapping\>  
->>>> 	\<servlet-name\>/challenges/levelhash\</servlet-name\>  
->>>> 	\<url-pattern\>/challenges/levelhash\</url-pattern\>  
->>>> \</servlet-mapping\>
+> \<servlet\>  
+> 	\<servlet-name>/challenges/levelhash\</servlet-name>  
+> 	\<servlet-class>servlets.module.challenge.ServletClassName\</servlet-class>  
+> \</servlet\>  
+> 	\<servlet-mapping>   
+> 	\<servlet-name>/challenges/levelhash\</servlet-name>  
+> 	\<url-pattern>/challenges/levelhash\</url-pattern>  
+> \</servlet-mapping>
+  
+10. After adding this information you can now test your Servlet. If you get a 404 error when trying to access the servlet, it is likely what your browser or client are attempting to access does not specifically match  
+     
+# How to make a Model
+
+Model is the server side database. Follow these steps to make one and get your level to access it  
+  
+1. Open the owaspSecurityShepherd\SecurityShepherdCore\database\moduleSchemas.sql file   
+2. Add a mySql Schema to it containing your level's database structure   
+3. At the end of the file add a user with READ ONLY access like so;  
+> DROP USER 'creativeName'@'localhost';  
+> CREATE USER 'creativeName'@'localhost' IDENTIFIED BY 'somePasswordHere';    
+> GRANT SELECT ON `challengeSchemaName`.`challengeTableName` TO 'creativeName';    
+4. Then open the owaspSecurityShepherd\SecurityShepherdCore\site\WEB-INF\challenges directory and create a .properties file (You will have to call this properties file in your controller)    
+5. Enter the following information into the file;  
+> databaseConnectionURL=challengeSchemaName  
+> databaseUsername=creativeName  
+> databasePassword=somePasswordHere  
+6. Run the moduleSchemas.sql file on your database
+7. Build the Shepherd application
+8. You're level should now be calling the DB
+     
+**IF YOU MUST HAVE UPDATE PRIVILEGES ON YOUR SCHEMA FOR PLAYERS, PRACTISE EXTREME CAUTION AND BE AWARE OF RACE CONDITIONS** 
