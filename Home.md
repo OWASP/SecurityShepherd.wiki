@@ -1,2 +1,12 @@
-Welcome to the owaspSecurityShepherd wiki!
+Welcome!
 
+# Setting Up  
+
+[Setting up a Local Shepherd Instance](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Local-Shepherd)  
+[Setting up Shepherd on Ubunutu](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-a-Shepherd-Ubuntu-VM)  
+[Connecting the Android Debug Bridge to the Mobile VM](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Connecting-the-Android-Debug-Bridge-to-the-Mobile-VM)  
+
+# Start Coding  
+
+[How to Make a Level](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level)  
+[Make a Level DB Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry)  
