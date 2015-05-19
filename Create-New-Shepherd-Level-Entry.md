@@ -4,7 +4,7 @@
 
 `call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', true/false, 'theModuleSolution');`
 
-moduleCategory \- Defined by user and groups together levels. If the Category already exists, use it (Case Sensitive)
+moduleCategory \- Defined by user and groups together levels. If the Category already exists, use it (Case Sensitive)  
 theModuleSolution \- hard coded expected result or null with no single quotes.
 true/false \- Is the key hardcoded into the level or not?
 
