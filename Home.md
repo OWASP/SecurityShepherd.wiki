@@ -1,5 +1,9 @@
 Welcome!
 
+# Download
+
+[Security Shepherd Sourceforge](https://sourceforge.net/projects/owaspshepherd/files/)
+
 # Setting Up  
 
 [Setting up a Local Shepherd Instance](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Local-Shepherd)  
