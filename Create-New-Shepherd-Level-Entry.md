@@ -19,6 +19,11 @@ true/false \- Is the key hardcoded into the level or not?
 `SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleType, moduleCategory, moduleResult, moduleHash, moduleStatus, incrementalRank, scoreValue, scoreBonus, hardcodedKey) VALUES ('", moduleId, "', '", moduleName, "', '", moduleType,"', '", moduleCategory,"', '", moduleResult, "', '", moduleHash, "', 'open', '", incrementalRank, "', '", scoreValue, "', '5', ", hardcodedKey,");") FROM modules WHERE moduleHash = '?';`
 
 14. Add the outputted INSERT command from the Create Level function you ran on Shepherd  to the SecurityShepherdCore/database/coreSchema.sql file in the HSS git repo. Review the statement first. Make sure it is valid. And make sure you add where the rest of the inserts are there for modules 
+15. Next you need to create a cheat sheet entry for your level. You can do that like so  
+
+`CALL cheatSheetCreate('moduleIdHere', "Instructions on how to complete level Here. HTML supported.")`  
+
+15. Add the cheat sheet to the SecurityShepherdCore/database/coreSchema.sql file.
 15. Fetch & Pull from remote and then Push your updates and your level will be live when the WAR file is deployed
 
 **It is recommended that you test your level on your local deployment. To set up your local instance of shepherd follow [these steps](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup\-Local\-Shepherd). To test your level you will need to run the SQL command you added to the masterSchema.sql on your MySQL server**
