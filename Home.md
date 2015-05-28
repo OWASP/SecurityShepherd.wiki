@@ -12,6 +12,7 @@ Welcome!
 
 # Start Coding  
 
+Fork and Make Pull Requests!
 Contact [mark.denihan@owasp.org](mailto:mark.denihan@owasp.org) for contributor access   
 [How to Make a Level](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level)  
 [Make a Level DB Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry)  
