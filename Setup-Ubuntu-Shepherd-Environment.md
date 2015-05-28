@@ -39,7 +39,7 @@ echo "AUTHBIND=yes" >> /etc/default/tomcat7
 
 If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
 
-```{r, engine='xml'}
+```XML
 <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" />
 ```   
 
