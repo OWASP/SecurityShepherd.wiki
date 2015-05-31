@@ -37,18 +37,74 @@ echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7
 echo "AUTHBIND=yes" >> /etc/default/tomcat7
 ```
 
-If you want to run tomcat on port 80, you'll need to update the /var/lib/tomcat7/conf/server.xml file manually. Change the listener port to the following:
+#### To run Tomcat on both port 80 & 443
+For 443 (HTTPS) firstly generate the self signed certificate
+
+`$JAVA_HOME/bin/keytool -genkey -alias tomcat -keyalg RSA`
+
+The following is an example of filling out the details for the cert. You can choose your own.
+```BASH
+Enter keystore password:  passw0rd
+Re-enter new password: password
+What is your first and last name?
+  [Unknown]:  Paul Stone
+What is the name of your organizational unit?
+  [Unknown]:  Security Shepherd
+What is the name of your organization?
+  [Unknown]:  OWASP
+What is the name of your City or Locality?
+  [Unknown]:  Baile Átha Cliath
+What is the name of your State or Province?
+  [Unknown]:  Laighin
+What is the two-letter country code for this unit?
+  [Unknown]:  IE
+Is CN=Paul Stone, OU=Security Shepherd, O=OWASP, L=Baile Átha Cliath, ST=Laighin, C=IE correct?
+  [no]:  yes
+ 
+Enter key password for
+    (RETURN if same as keystore password):  <RETURN>
+```
+
+This will create a file under /home/USERNAME/.keystore
+
+Now Update the /var/lib/tomcat7/conf/server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
 
 ```XML
-<Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" connectionTimeout="20000" URIEncoding="UTF-8" />
+<Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" 
+               connectionTimeout="20000" URIEncoding="UTF-8" />
+
+<Connector address="0.0.0.0" port="443" protocol="HTTP/1.1" SSLEnabled="true"
+               maxThreads="150" scheme="https" secure="true"
+               clientAuth="false" sslProtocol="TLS" 
+               keystoreFile="/home/<username>/.keystore" 
+               keystorePass="passw0rd" keyAlias="tomcat"/>
 ```   
 
-- Then you'll need to run these commands to make Tomcat work on port 80
+- Then you'll need to run these commands to make Tomcat work on port 80 & 443
 
 ```{r, engine='bash', count_lines}
 sudo -i  
-touch /etc/authbind/byport/80  
-chmod 500 /etc/authbind/byport/80  
+touch /etc/authbind/byport/80
+touch /etc/authbind/byport/443
+chmod 500 /etc/authbind/byport/80 
+chmod 500 /etc/authbind/byport/443  
 chown tomcat7 /etc/authbind/byport/80
+chown tomcat7 /etc/authbind/byport/443
 ```
+
+#### Redirect traffic to 443 (HTTPS)
+If you want to redirect traffic to secure 443 (HTTPS) add the following to /var/lib/tomcat7/conf/web.xml
+
+```XML
+<security-constraint>
+        <web-resource-collection>
+                <web-resource-name>Entire Application</web-resource-name>
+                <url-pattern>/*</url-pattern>
+        </web-resource-collection>
+        <user-data-constraint>
+                <transport-guarantee>CONFIDENTIAL</transport-guarantee>
+        </user-data-constraint>
+</security-constraint>
+```
+
 - Done
