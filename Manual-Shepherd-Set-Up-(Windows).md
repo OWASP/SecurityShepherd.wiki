@@ -25,8 +25,8 @@ source moduleSchemas.sql
 16) Change the admin password (Can't be 'password' again)  
 
 #### To run Tomcat on both port 80 & 443
-Make sure JAVA_HOME is set;
-1. Right click My Computer and select Properties.
+Make sure JAVA_HOME is set;   
+1. Right click My Computer and select Properties.   
 2. On the Advanced tab, select Environment Variables, and then edit JAVA_HOME to point to where the JDK software is located, e.g C:\Program Files\Java\jdk1.8.0_45.
 
 
@@ -57,7 +57,7 @@ Enter key password for
     (RETURN if same as keystore password):  <RETURN>
 ```
 
-This will create a file under C:\Users\YOUR_USERNAME
+This will create a file under C:\Users\YOUR_USERNAME\.keystore
 
 Now Update the C:\INSTALL_LOCATION\tomcat7\conf\server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
 
