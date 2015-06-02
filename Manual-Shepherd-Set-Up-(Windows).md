@@ -57,9 +57,9 @@ Enter key password for
     (RETURN if same as keystore password):  <RETURN>
 ```
 
-This will create a file under C:\Users\**YOUR_USERNAME**
+This will create a file under C:\Users\YOUR_USERNAME
 
-Now Update the C:\**INSTALL_LOCATION**\tomcat7\conf\server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
+Now Update the C:\INSTALL_LOCATION\tomcat7\conf\server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
 
 ```XML
 <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" 
@@ -67,7 +67,7 @@ Now Update the C:\**INSTALL_LOCATION**\tomcat7\conf\server.xml file manually. Ma
 
 <Connector address="0.0.0.0" port="443" protocol="org.apache.coyote.http11.Http11NioProtocol" 
 		SSLEnabled="true" maxThreads="150" scheme="https" secure="true"
-		clientAuth="false" sslProtocol="TLS" keystoreFile="C:\Users\**YOUR_USERNAME**\.keystore" 
+		clientAuth="false" sslProtocol="TLS" keystoreFile="C:\Users\YOUR_USERNAME\.keystore" 
 		keystorePass="passw0rd" keyAlias="tomcat"/>
 ```   
 
