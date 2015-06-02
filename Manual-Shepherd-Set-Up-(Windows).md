@@ -59,7 +59,7 @@ Enter key password for
 
 This will create a file under C:\Users\**YOUR_USERNAME**
 
-Now Update the C:\INSTALL_LOCATION\tomcat7\conf\server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
+Now Update the C:\**INSTALL_LOCATION**\tomcat7\conf\server.xml file manually. Make a note of the password to the cert you generated and enter it under the 'keystorePass'. Change the listener port to the following:
 
 ```XML
 <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" 
@@ -72,7 +72,7 @@ Now Update the C:\INSTALL_LOCATION\tomcat7\conf\server.xml file manually. Make a
 ```   
 
 #### Redirect traffic to 443 (HTTPS)
-If you want to redirect traffic to secure 443 (HTTPS) add the following to /var/lib/tomcat7/conf/web.xml
+If you want to redirect traffic to secure 443 (HTTPS) add the following to C:\INSTALL_LOCATION\tomcat7\conf\web.xml
 
 ```XML
 <security-constraint>
