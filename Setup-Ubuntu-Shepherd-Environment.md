@@ -73,10 +73,9 @@ Now Update the /var/lib/tomcat7/conf/server.xml file manually. Make a note of th
 <Connector address="0.0.0.0" port="80" protocol="HTTP/1.1" 
                connectionTimeout="20000" URIEncoding="UTF-8" />
 
-<Connector address="0.0.0.0" port="443" protocol="HTTP/1.1" SSLEnabled="true"
-               maxThreads="150" scheme="https" secure="true"
-               clientAuth="false" sslProtocol="TLS" 
-               keystoreFile="/home/<username>/.keystore" 
+<Connector address="0.0.0.0" port="443" protocol="org.apache.coyote.http11.Http11NioProtocol" 
+               SSLEnabled="true" maxThreads="150" scheme="https" secure="true"
+               clientAuth="false" sslProtocol="TLS" keystoreFile="/home/<username>/.keystore" 
                keystorePass="passw0rd" keyAlias="tomcat"/>
 ```   
 
