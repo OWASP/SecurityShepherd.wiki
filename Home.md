@@ -7,7 +7,7 @@ Welcome!
 # Setting Up  
 
 [Setting up a Local Shepherd Instance](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Local-Shepherd)  
-[SCripted Shepherd Setup for Ubunutu](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Ubuntu-Shepherd-Environment-(Scripted))
+[Scripted Shepherd Setup for Ubunutu](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Ubuntu-Shepherd-Environment-(Scripted))  
 [Setting up Shepherd on Ubunutu](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup-Ubuntu-Shepherd-Environment(Manual))  
 [Setting up Shepherd on Windows](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Manual-Shepherd-Set-Up-(Windows))  
 [Connecting the Android Debug Bridge to the Mobile VM](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Connecting-the-Android-Debug-Bridge-to-the-Mobile-VM)  
