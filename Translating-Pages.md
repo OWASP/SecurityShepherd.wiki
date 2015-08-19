@@ -99,10 +99,13 @@ I set the default locale to English if it's not set the locale will be picked up
 `Locale.setDefault(new Locale("en"));`
 
 
-The resource bundle will then pick up on the change of language from the session you just need to point it to the location of the .properties files you wish to use.
+The resource bundle will need the session variable "lang" passed into it to pick up on the change of language from the session. Firstly take in the string lang and create a locale with it. 
 
+`Locale locale = new Locale(lang);`
 
-`ResourceBundle bundle = ResourceBundle.getBundle("i18n.text");`
+You need to then point the bundle to the location of the .properties files you wish to use and pass in the locale variable.
+
+`ResourceBundle bundle = ResourceBundle.getBundle("i18n.text", locale);`
 
 
 
