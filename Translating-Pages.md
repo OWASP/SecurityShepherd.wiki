@@ -12,9 +12,13 @@ English Strings are stored in files that contain no underscore;
 which contains the key = value
 
 
-`title.question.xss = What is Cross Site Scripting (XSS)?`
+```properties
+title.question.xss = What is Cross Site Scripting (XSS)?
+```
 
-`example.xss.1 = &lt;SCRIPT&gt;<a>alert(&#39;XSS&#39;)</a>&lt;/SCRIPT&gt;`
+```properties
+example.xss.1 = &lt;SCRIPT&gt;<a>alert(&#39;XSS&#39;)</a>&lt;/SCRIPT&gt;
+```
 
 
 As you can see you displaying and rendering HTML is not an issue here
@@ -40,44 +44,45 @@ On a JSP page you need to change the encoding from iso-8859-1 to UTF-8 (at the m
 At the top of each JSP page remove;
 
 
-`<%@ page contentType="text/html; charset=iso-8859-1" `
+```jsp
+<%@ page contentType="text/html; charset=iso-8859-1" 
+```
 
 
 And replace with
 
 
-`<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"` 
+```jsp
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"
+``` 
 
 
-Then add the following references;
+Then add the following reference;
 
+```jsp
+<%@ page import="java.util.Locale, java.util.ResourceBundle"%>
+```
 
-`<%@page import="java.util.Locale"%>`
+Add the following jsp scriptlet so that the language is set for the page from the session
 
-`<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>`
-
-`<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>`
-
-
-
-Add the following "fmt" tags so that the language is set for the page from the session
-
-
-`<fmt:requestEncoding value="UTF-8" />`
-
-`<fmt:setLocale value="${lang}" />`
-
+```jsp
+<% Locale locale = new Locale(Validate.validateLanguage(request.getSession())); %>
+```
 
 You then need to reference the property file containing the key values pairs. The example below pulls in the key values from the XSS level property file.
 
 
-`<fmt:setBundle basename="i18n.lessons.xss.zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a" />`
+```jsp
+<%
+String levelHash = "zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a";
+ResourceBundle bundle = ResourceBundle.getBundle("i18n.lessons.m_reverse_engineering." + levelHash, locale);
+%>
+```
+On each page you need to replace the English string with a scriptlet like so
 
-On each page you need to replace the English string with an FMT markup
-
-
-`<fmt:message key="title.question.xss" />`
-
+```jsp
+<%= bundle.getString("title.question.xss") %>
+```
 
 What's happening here is you're referencing the key `title.question.xss` which the value in English is What is Cross Site Scripting (XSS)?
 
@@ -87,29 +92,41 @@ Thats' it just replace all the English strings with the FMT markup and you're do
 In Shepherd not all Strings come from JSP. Some are returned by Servlets making the process for translating different. You still use the .properties files but in the Servlet code you firstly need to import some libraries;
 
 
-`import java.util.Locale;`
+```java
+import java.util.Locale;
+```
 
-`import java.util.ResourceBundle;`
+```java
+import java.util.ResourceBundle;
+```
 
 
 
 I set the default locale to English if it's not set the locale will be picked up on the local machine and set for the application on initial launch.
 
 
-`Locale.setDefault(new Locale("en"));`
+```java
+Locale.setDefault(new Locale("en"));
+```
 
 
 The resource bundle will need the session variable "lang" passed into it to pick up on the change of language from the session. Firstly take in the string lang and create a locale with it. 
 
-`Locale locale = new Locale(lang);`
+```java
+Locale locale = new Locale(lang);
+```
 
 You need to then point the bundle to the location of the .properties files you wish to use and pass in the locale variable.
 
-`ResourceBundle bundle = ResourceBundle.getBundle("i18n.text", locale);`
+```java
+ResourceBundle bundle = ResourceBundle.getBundle("i18n.text", locale);
+```
 
 
 
 Finally when outputting reference the key within those .properties files;
 
 
-`+ "<div class='menuButton'>" + bundle.getString("getter.button.nextChallenge")+ "</div>" `
+```java
++ "<div class='menuButton'>" + bundle.getString("getter.button.nextChallenge")+ "</div>"
+```
