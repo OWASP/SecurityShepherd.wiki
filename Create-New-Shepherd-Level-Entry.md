@@ -1,4 +1,4 @@
-1. Build your level (Easier said than done)
+1. Build your level ([Help me build my level](https://github.com/OWASP/SecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level))
 2. Open a securityShepherd core mysql instance (root / CowSaysMoo by default)
 2. Run the following procude, filling in the fields
 
@@ -21,19 +21,23 @@ category.injection = Injection
 3. Fill out as much information as you can in the template and be careful of double quotes.
 3. If you are going to write your own HTML and do not want to use the template levelBlurb section, remove the levelBlurb scriptlet from the HTML contentDiv section of the page and put your stuff there
 9. If there is a downloadable associated with the level(PCAP, jar, stuff), archive it and put the zip in a folder named levelHash
+9. Once you have built your level's view and controller, make sure it is [translation ready](https://github.com/OWASP/SecurityShepherd/wiki/Translating-Pages)
 10. Run this SQL command to generate an insert statement to put in the core database script so your new level entry will persist when a new Shepherd instance is created(Changing the ? with the levelHash)
 
 ```SQL
-SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleType, moduleCategory, moduleResult, moduleHash, moduleStatus, incrementalRank, scoreValue, scoreBonus, hardcodedKey) VALUES ('", moduleId, "', '", moduleName, "', '", moduleType,"', '", moduleCategory,"', '", moduleResult, "', '", moduleHash, "', 'open', '", incrementalRank, "', '", scoreValue, "', '5', ", hardcodedKey,");") FROM modules WHERE moduleHash = '?';
+SELECT CONCAT("INSERT INTO modules (moduleId, moduleName, moduleNameLangPointer, moduleType, moduleCategory, moduleCategoryLangPointer, moduleResult, moduleHash, moduleStatus, incrementalRank, scoreValue, scoreBonus, hardcodedKey) VALUES ('", moduleId, "', '", moduleName, "', '", moduleNameLangPointer, "', '", moduleType,"', '", moduleCategory,"', '", moduleCategoryLangPointer, "', '", moduleResult, "', '", moduleHash, "', 'open', '", incrementalRank, "', '", scoreValue, "', '5', ", hardcodedKey,");") FROM modules WHERE moduleHash = '?';
 ```
 
 14. Add the outputted INSERT command from the Create Level function you ran on Shepherd  to the SecurityShepherdCore/database/coreSchema.sql file in the HSS git repo. Review the statement first. Make sure it is valid. And make sure you add where the rest of the inserts are there for modules 
 15. Next you need to create a cheat sheet entry for your level. Add the following cheat sheet line to the SecurityShepherdCore/database/coreSchema.sql file. 
 
 ```SQL
-CALL cheatSheetCreate('moduleIdHere', "Instructions on how to complete level Here. HTML supported.");
+CALL cheatSheetCreate('moduleIdHere', "moduleIdHere.solution");
 ```  
-
+16. Now open the SecurityShepherdCore/i18n/cheatsheets/solutions.properties file and add the following
+```properties
+moduleIdHere.solution = Steps to complete the level
+```
 15. Fetch & Pull from remote and then Push your updates and your level will be live when the WAR file is deployed
 
 **It is recommended that you test your level on your local deployment. To set up your local instance of shepherd follow [these steps](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Setup\-Local\-Shepherd). To test your level you will need to run the SQL command you added to the masterSchema.sql on your MySQL server**
