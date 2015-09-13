@@ -1,5 +1,5 @@
 1. Build your level (Easier said than done)
-2. Open a securityShepherd core mysql instance (root / CowSaysMoo)
+2. Open a securityShepherd core mysql instance (root / CowSaysMoo by default)
 2. Run the following procude, filling in the fields
 
 ```SQL
@@ -10,8 +10,13 @@ moduleCategory \- Defined by user and groups together levels. If the Category al
 theModuleSolution \- hard coded expected result or null with no single quotes.
 true/false \- Is the key hardcoded into the level or not?
 
-2. The procedure will return a hash and the stored moduleSolution. If you left it as null this is now the answer for your module. Make note of the Hash \- referred to as level hash
-2. Open the webLevelTemplate.jsp in OwaspSecurityShepherdCore/src/jsp
+2. The procedure will return a hash, the stored moduleSolution, the ModuleName Translation Key and the ModuleCaegory Translation Key. If you left the moduleSolution as null, the returned value is now the answer for your module. Make note of the Hash \- referred to as level hash as well as the Translation Keys
+2. Open the SecurityShepherdCore/src/i18n/moduleGenerics/moduleNames.properties file and add the Level Name Translation key followed by the English Name of the level, seperated by an equals sign, and add the category translation key followed by the English Category Name if the Category does not already exist in the file. The category translation key should be preceeded by "category.". eg:
+```properties
+sql.injection = SQL Injection
+category.injection = Injection
+```
+2. Open the webLevelTemplate.jsp file in SecurityShepherdCore/src/jsp
 3. Save it as levelHash.jsp in SecurityShepherdCore/src/jsp/lesson or SecurityShepherdCore/src/jsp/challenge based on the type you chose in the procedure
 3. Fill out as much information as you can in the template and be careful of double quotes.
 3. If you are going to write your own HTML and do not want to use the template levelBlurb section, remove the levelBlurb scriptlet from the HTML contentDiv section of the page and put your stuff there
