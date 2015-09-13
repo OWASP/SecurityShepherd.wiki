@@ -41,7 +41,7 @@ Once you've copied the English file and appended the underscore plus country cod
 ### JSP
 On a JSP page you need to change the encoding from iso-8859-1 to UTF-8 (at the minute this is needed to support Chinese but in the future this will support other languages too)
 
-At the top of each JSP page remove;
+At the top of your JSP page remove (If Exists);
 
 
 ```jsp
@@ -57,10 +57,10 @@ And replace with
 ``` 
 
 
-Then add the following reference;
+Then make sure you are importing at least the following packages;
 
 ```jsp
-<%@ page import="java.util.Locale, java.util.ResourceBundle"%>
+<%@ page import="java.util.Locale, java.util.ResourceBundle, utils.*"%>
 ```
 
 Add the following jsp scriptlet so that the language is set for the page from the session
@@ -84,9 +84,9 @@ On each page you need to replace the English string with a scriptlet like so
 <%= bundle.getString("title.question.xss") %>
 ```
 
-What's happening here is you're referencing the key `title.question.xss` which the value in English is What is Cross Site Scripting (XSS)?
+What's happening here is you're referencing the key `title.question.xss` which the value in English is "What is Cross Site Scripting (XSS)?"
 
-Thats' it just replace all the English strings with the FMT markup and you're done.
+That's it just replace all the English strings with the scriptlet mentioned above and you're done. Reach out to the Security Shepherd community to have your level's properties file translated
 
 ### Servlets
 In Shepherd not all Strings come from JSP. Some are returned by Servlets making the process for translating different. You still use the .properties files but in the Servlet code you firstly need to import some libraries;
@@ -94,39 +94,26 @@ In Shepherd not all Strings come from JSP. Some are returned by Servlets making 
 
 ```java
 import java.util.Locale;
-```
-
-```java
 import java.util.ResourceBundle;
 ```
 
-
-
-I set the default locale to English if it's not set the locale will be picked up on the local machine and set for the application on initial launch.
-
+You need to retrieve the locale setting from the users session. You can use this line to achieve this (This code will default to English if there is no setting on the session)
 
 ```java
-Locale.setDefault(new Locale("en"));
+Locale locale = new Locale(Validate.validateLanguage(request.getSession()));
 ```
 
-
-The resource bundle will need the session variable "lang" passed into it to pick up on the change of language from the session. Firstly take in the string lang and create a locale with it. 
-
-```java
-Locale locale = new Locale(lang);
-```
-
-You need to then point the bundle to the location of the .properties files you wish to use and pass in the locale variable.
+You need to then create and point a ResourceBundle to the location of the .properties files you wish to use and pass in the locale variable.
 
 ```java
 ResourceBundle bundle = ResourceBundle.getBundle("i18n.text", locale);
 ```
 
-
-
-Finally when outputting reference the key within those .properties files;
+Finally when outputting any strings, reference the key within those .properties files. eg;
 
 
 ```java
-+ "<div class='menuButton'>" + bundle.getString("getter.button.nextChallenge")+ "</div>"
+String htmlOutput = "<h2 class='title'>" + bundle.getString("response.hackDetected") + "</h2>" +
+"<p>" +	bundle.getString("response.hackDetectedMessage") + "</p>";
+out.write(htmlOutput);
 ```
