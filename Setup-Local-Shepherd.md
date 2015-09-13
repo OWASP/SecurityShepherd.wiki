@@ -1,6 +1,8 @@
-1. Make sure you have the git repositories for the OwaspSecurityShepherd project
+This wiki will walkthrough how to create a local instance of Shepherd and building the application from source with the build.xml . Ideal for developing.  
+
+1. Make sure you have the git repositories for the OWASP/SecurityShepherd project (Or your fork)
 2. Install Tomcat (Port 8080 is default)
-3. Install MySQL
+3. Install MySQL (Port 3306 is default)
 4. Update the SecurityShepherdCore/site/WEB-INF/coreDatabase.properties file to reflect your local DB username and password **(DO NOT COMMIT THESE CHANGES)**
 6. Update the "tomcat" property in SecurityShepherdCore/build.xml to be the "webapps" directory of your Tomcat deployment **(DO NOT COMMIT THESE CHANGES)**
 7. Run the SecurityShepherdCore/database/coreSchema.sql and SecurityShepherdCore/database/moduleSchemas.sql in your MySQL server as a root user
