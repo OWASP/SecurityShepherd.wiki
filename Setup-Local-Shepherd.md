@@ -9,3 +9,5 @@ This wiki will walkthrough how to create a local instance of Shepherd and buildi
 8. Through eclipse, run the ant build script "build.xml". This will compile the application into a .WAR file and place it in your tomcat webapps directory. Tomcat will know what to do with it
 9. Navigate to http://127.0.0.1:8080/ to see Shepherd running (Or whatever port you configured Tomcat to operate on)
 10. Sign in with default username and password (admin/password), and change the password. 
+
+@PhilDunphy has made a video of this process: [Shepherd Manual Setup And Build From Source](https://www.youtube.com/watch?v=uWk0NOSpyQc)
