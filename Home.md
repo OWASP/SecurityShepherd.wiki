@@ -22,6 +22,7 @@ Contact [mark.denihan@owasp.org](mailto:mark.denihan@owasp.org) for contributor 
 [How to Make a Level](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level)  
 [Make a Level DB Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry)  
 [Page Translation](https://github.com/OWASP/SecurityShepherd/wiki/Translating-Pages)
+[Add New Lanaguage Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
   
 # Customise  
   
