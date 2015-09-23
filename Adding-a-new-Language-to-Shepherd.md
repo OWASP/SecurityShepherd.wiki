@@ -31,8 +31,7 @@ and all other translations is a copy of this file with an underscore and [langua
 
 Within each of these files is a key and a value which looks like this;
 
-```properties1. A user selects a language from the drop down 
-1. The application receives the value from the browser header "Accept-Language"
+```properties
 title.question.xss = What is Cross Site Scripting (XSS)?
 ```
 
