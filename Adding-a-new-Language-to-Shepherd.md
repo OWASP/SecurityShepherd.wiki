@@ -1,8 +1,9 @@
 Translation is accomplished utilising the Java JSTL library under under `lib/jstl-1.2.jar` in which key value pairs are stored in `.properties` files within the i18n package in the Security Shepherd Project. The key remains the same across all `.properties` files and the value is the translation in a particular language.
 
 The language of the application is changed/set in the user's session in two ways;
+
 1. A user selects a language from the drop down 
-2. The application receives the value from the browser header "Accept-Language"
+1. The application receives the value from the browser header "Accept-Language"
 
 
 ## Setting Up
@@ -30,7 +31,8 @@ and all other translations is a copy of this file with an underscore and [langua
 
 Within each of these files is a key and a value which looks like this;
 
-```properties
+```properties1. A user selects a language from the drop down 
+1. The application receives the value from the browser header "Accept-Language"
 title.question.xss = What is Cross Site Scripting (XSS)?
 ```
 
