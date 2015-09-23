@@ -1,16 +1,43 @@
-Adding a new Language to Shepherd:
+## Setting Up
 
 1. You should have your Eclipse and MySQL set up for Security Shepherd properly, this allows you to run the application. This Youtube video can help you to set up https://www.youtube.com/watch?v=uWk0NOSpyQc.
 
-2. After you open the application in Eclipse, the properties file for translation needed is located under OwaspSecurityShepherd->src->i18n-> (challenges,cheatsheets,lessons,moduleGenerics and servlets).
+2. After you open the application in Eclipse the `.properties` file for translation is located under OwaspSecurityShepherd->src->i18n-> (challenges,cheatsheets,lessons,moduleGenerics and servlets).
 
-Tips: In order to view this part in a more User Friendly manner, you can click a Down triangle(beside the project list)-> Package Presentation-> Hierarchical.
+Tip: To view the project in a user friendly way click the down triangle (beside the project list) and select Package Presentation-> Hierarchical.
 
 3.Now you can start!
 
-4.Create a new properties file for your translation language and rename it with its short name, e.g. the text.properties file is the original English version, add the short name of the language after 'text', 
-such as: text_zh.properties, to change the language to Chinese translation, or text_ga.properties for Irish translation file.
 
-Tips: can copy the text.properties file and paste the file under the same path, then change the file's name.
+## Working with Properties Files
 
+Translation is accomplished utilising the Java JSTL library under under `lib/jstl-1.2.jar` in which key value pairs are stored in `.properties` files within the i18n package in the Security Shepherd Project. The key remains the same across all `.properties` files and the value is the translation in a particular language.
 
+The language of the application is changed/set in the user's session in two ways;
+1. A user selects a language from the drop down 
+2. The application receives the value from the browser header "Accept-Language"
+
+English text is stored in files that contain no underscore;
+
+`zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a.properties`
+
+and all other translations is a copy of this file with an underscore and [language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes);
+
+* Irish: `zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a_ga.properties`
+* Spanish: `zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a_es.properties`
+* China: `zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a_zh.properties`
+
+Within each of these files is a key and a value which looks like this;
+
+```properties
+title.question.xss = What is Cross Site Scripting (XSS)?
+```
+
+```properties
+example.xss.1 = &lt;SCRIPT&gt;<a>alert(&#39;XSS&#39;)</a>&lt;/SCRIPT&gt;
+```
+
+## Creating Properties Files
+Now create a new `.properties` file firstly for English if it doesn't exist under the corresponds directory where your JSP or Servlet is located. For instance if your JSP is under src/jsp/challenges/HASH.jsp store your `.properties` file under src/i18n/challenges/HASH.properties 
+
+For files that are in a language other than english create a copy of the English file and add the underscore and country code as outlined in the section "Working with Properties Files".
