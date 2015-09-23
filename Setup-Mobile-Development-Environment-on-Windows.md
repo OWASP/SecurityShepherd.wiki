@@ -8,9 +8,13 @@
 
 # Setup Steps
 1.Open a folder of your choice
+
 2.Right click and select "Git Bash Here"
+
 3.Type "Git init"
+
 4.Type "Git pull" OR "Git clone" https://github.com/OWASP/SecurityShepherd.git"
+
 5.Open Android Studio and select open to work on existing project in the git repo or new project to create a new mobile lesson/challenge.
 
 Android Emulation Notes
