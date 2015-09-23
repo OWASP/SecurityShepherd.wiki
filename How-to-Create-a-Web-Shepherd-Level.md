@@ -10,17 +10,27 @@ This wiki page will attempt to guide new Shepherd contributors in the effort of 
 This wiki page will detail how to craft these aspects of a level.  
 
 # How To Create a View
-Every level in Security Shepherd needs a .jsp page. This page tells a user what they have to do, revels hints and when the level is a lesson (First time a user encounters this type of security risk), it contains a description of the vulnerability. To Create this, use the following steps
+Every level in Security Shepherd needs a .jsp page and a corresponding .properties file. The JSP page does the following;
+* Informs a user on what they have to do
+* Reveals hints if the level is a lesson (i.e. First time a user encounters this type of security risk) 
+* Contains a description of the vulnerability. 
+* Contains i18n references that correspond to text in the properties files.
+
+The .properties file holds all the text that you display to your user on the webpage. They are in the form of key value pairs used for translating your level. The default properties file should be in English for example `text.properties` where corrisponding languages are a copy of this file with an underscore and language code e.g. for Irish `text_ga.properties`. To find your language use this https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes. The keys in the properties file should remain the same where the values are the translation of the English text.
+
+
+To Create a JSP page with the corresponding .properties file use the following steps;
 
 1. Open the directory "owaspSecurityShepherd\SecurityShepherdCore\src\jsp" in your local git repository  
 2. Open the WebLevelTemplate.jsp or MobileLevelTemplate.jsp file, depending on which you are making  
-3. Fill in the `levelName` parameter. This will be the name that will be entered into the logs as players access it.  
-4. You must go to the [Create a Level Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry) wiki page to get the `levelHash` parameter information  
-5. You can fill in the level information in the `levelBlurb` parameter if you like, or you can go down to the "contentDiv" \<div\> element to write your own HTML.  
+3. Fill in the `levelName` parameter which is the name that will be entered into the logs as players access it. This should be in English.
+4. You must go to the [Create a Level Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry) wiki page to get the `levelHash` parameter information. Put this into the `levelHash` String
+5. Once you have the levelHash you can now create the properties file by firstly locating the i18n folder under src.
+6. Depending on whether you level is a lesson or a challenge create a file under that package. The structure breaks down further into level categories. So for instance if you're creating an XSS level put your file under the XSS package. The file name should be the levelHash, if you have a translation from Englsih see this guide on creating a translation properties file https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd
 6. If your .jsp is going to call a Controller on the web server, you can uncomment the form/javascript examples on how to do so starting at line 69 (This is unlikely to be necessary if you are making a mobile level)  
 7. If calling a Servlet, Take note of what URL you are defining the javascript ajax call. You will need to use this in the servlet\-mapping stage  
 8. When you have completed the view, save the file as the `levelHash`.jsp (The hash you recovered from step 4) and put it in the Challenge or Lesson directory depending on which you have defined in step 4.  
-9. Once you have completed your Level View, the level must now be enhanced to be multi-lingual. To do this you must make a properties file in the i18n folder of the Shepherd Project. This properties file will then need to be filled with your Strings from the JSP page. There is a [Level Translation Wiki Page](https://github.com/OWASP/SecurityShepherd/wiki/Translating-Pages) with more grainular steps in order to achieve this
+9. The text in your level should be a key reference to your properties file again refer to this wiki page for information https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd
      
   
   
