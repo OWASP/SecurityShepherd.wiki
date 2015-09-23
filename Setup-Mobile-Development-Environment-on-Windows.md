@@ -1,6 +1,5 @@
 ### Tools Required
-1.Download + Install Android Studio + the Android SDK
-[Android Studio]
+1.Download + Install Android Studio
 
 2.Download and Install Virtualbox
 
