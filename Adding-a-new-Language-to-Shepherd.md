@@ -1,3 +1,10 @@
+Translation is accomplished utilising the Java JSTL library under under `lib/jstl-1.2.jar` in which key value pairs are stored in `.properties` files within the i18n package in the Security Shepherd Project. The key remains the same across all `.properties` files and the value is the translation in a particular language.
+
+The language of the application is changed/set in the user's session in two ways;
+1. A user selects a language from the drop down 
+2. The application receives the value from the browser header "Accept-Language"
+
+
 ## Setting Up
 
 1. You should have your Eclipse and MySQL set up for Security Shepherd properly, this allows you to run the application. This Youtube video can help you to set up https://www.youtube.com/watch?v=uWk0NOSpyQc.
@@ -11,13 +18,7 @@ Tip: To view the project in a user friendly way click the down triangle (beside 
 
 ## Working with Properties Files
 
-Translation is accomplished utilising the Java JSTL library under under `lib/jstl-1.2.jar` in which key value pairs are stored in `.properties` files within the i18n package in the Security Shepherd Project. The key remains the same across all `.properties` files and the value is the translation in a particular language.
-
-The language of the application is changed/set in the user's session in two ways;
-1. A user selects a language from the drop down 
-2. The application receives the value from the browser header "Accept-Language"
-
-English text is stored in files that contain no underscore;
+.properties files are key value pair documents used for translation. English text is stored in files that contain no underscore;
 
 `zf8ed52591579339e590e0726c7b24009f3ac54cdff1b81a65db1688d86efb3a.properties`
 
