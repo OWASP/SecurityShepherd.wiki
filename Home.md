@@ -11,7 +11,7 @@ Welcome!
 [Setting up Shepherd on Ubunutu](https://github.com/OWASP/SecurityShepherd/wiki/Setup-Ubuntu-Shepherd-Environment-(Manual))  
 [Setting up Shepherd on Windows](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Manual-Shepherd-Set-Up-(Windows))  
 [Setting up Mobile Development Environment on Windows]
-(https://github.com/OWASP/SecurityShepherd/wiki/Setup-Mobile-Development-Environment-on-Windows)
+(https://github.com/OWASP/SecurityShepherd/wiki/Setup-Mobile-Development-Environment-on-Windows)  
 [Setting up the Security Shepherd Mobile Virtual Device For Play](https://www.youtube.com/watch?t=5&v=yppMkJRp4pk)  
 [Connecting the Android Debug Bridge to the Mobile VM](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Connecting-the-Android-Debug-Bridge-to-the-Mobile-VM)  
 
