@@ -24,7 +24,7 @@ Fork and Make Pull Requests!
 Contact [mark.denihan@owasp.org](mailto:mark.denihan@owasp.org) for contributor access   
 [How to Make a Level](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level)  
 [Make a Level DB Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry)  
-[Page Translation](https://github.com/OWASP/SecurityShepherd/wiki/Translating-Pages)  
+[Converting Pages to Support Translation](https://github.com/OWASP/SecurityShepherd/wiki/Converting-Pages-to-Support-Translation)  
 [Add New Lanaguage Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
   
 # Customise  
