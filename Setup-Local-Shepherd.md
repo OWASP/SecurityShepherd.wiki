@@ -11,3 +11,6 @@ This wiki will walkthrough how to create a local instance of Shepherd and buildi
 10. Sign in with default username and password (admin/password), and change the password. 
 
 @PhilDunphy has made a video of this process: [Shepherd Manual Setup And Build From Source](https://www.youtube.com/watch?v=uWk0NOSpyQc)
+
+11. To setup and install MonogoDB for the NoSQL Injection Level found in shepherd, follow the steps to install here: [https://docs.mongodb.org/manual/tutorial/install-mongodb-on-windows/](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-windows/)
+12. Use the MongoDB shell to execute the mongoSchema.js file: https://docs.mongodb.org/manual/reference/method/load/
