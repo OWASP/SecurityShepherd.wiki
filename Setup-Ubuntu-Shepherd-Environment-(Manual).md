@@ -17,7 +17,7 @@ sudo apt-get install -y tomcat7 tomcat7-admin mysql-server-5.5
 ```
 
 
-- Transfer the ROOT.war and SQL files from a Shepherd Manual Pack Download to the VM's ~ directory via Filezilla or some sFTP application
+- Transfer the ROOT.war, SQL and JS files from a Shepherd Manual Pack Download to the VM's ~ directory via Filezilla or some sFTP application
 - Run the following  
 
 ```{r, engine='bash', count_lines}
@@ -35,6 +35,13 @@ mysql -u root -e "source moduleSchemas.sql" --force -p
 sudo -i  
 echo "JAVA_HOME=/usr/lib/jvm/java-7-oracle" >> /etc/default/tomcat7  
 echo "AUTHBIND=yes" >> /etc/default/tomcat7
+echo "Installing MongoDB"
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
+echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+sudo apt-get update
+sudo apt-get install -y mongodb-org=2.6.9 mongodb-org-server=2.6.9 mongodb-org-shell=2.6.9 mongodb-org-mongos=2.6.9 mongodb-org-tools=2.6.9
+sleep 10
+mongo /home/*/manualPack/mongoSchema.js
 ```
 
 #### To run Tomcat on both port 80 & 443
