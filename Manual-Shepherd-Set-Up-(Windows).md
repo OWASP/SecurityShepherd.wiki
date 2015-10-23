@@ -85,4 +85,6 @@ If you want to redirect traffic to secure 443 (HTTPS) add the following to C:\IN
         </user-data-constraint>
 </security-constraint>
 ```
-17) Time to Play!  
+17) To setup and install MonogoDB for the NoSQL Injection Level found in shepherd, follow the steps to install here: [https://docs.mongodb.org/manual/tutorial/install-mongodb-on-windows/](https://docs.mongodb.org/manual/tutorial/install-mongodb-on-windows/)
+18) Use the MongoDB shell to execute the mongoSchema.js file: https://docs.mongodb.org/manual/reference/method/load/
+19) Time to Play!  
