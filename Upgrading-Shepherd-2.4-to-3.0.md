@@ -7,3 +7,5 @@ You have a current instance of Security Shepherd V2.4, and you want to upgrade i
 3. Run the moduleSchemas.sql script from the manual pack on your Security Shepherd mysql instance
 4. Install mongoDb and then run the mongoSchema.js file on that instance, using the default port for mongoDb
 5. Done
+
+All settings will be set to default after completing these steps and new levels will be marked as open.
