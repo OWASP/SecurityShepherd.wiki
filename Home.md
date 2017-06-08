@@ -2,7 +2,7 @@ Welcome!
 
 # Download
 
-[Security Shepherd Sourceforge](https://sourceforge.net/projects/owaspshepherd/files/)
+[Security Shepherd Github](https://github.com/OWASP/SecurityShepherd/releases/tag/v3.0)
 
 # Setting Up  
 
