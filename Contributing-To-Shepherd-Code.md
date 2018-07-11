@@ -19,6 +19,6 @@ Install ZenHub for your browser and click the ZenHub tab that will appear in thi
 ## Is there a Definition of Done?
 *Work in Progess*  
 - [ ] New Code has 'Good' JUnit Tests that cover it
-- [ ] JUnit Tests Pass
+- [ ] All JUnit Tests Pass
 - [ ] Acceptance Criteria of Epic has been satisfied where applicable
 - [ ] Code does not introduce a vulnerability that can be leveraged to exploit the system/other users
