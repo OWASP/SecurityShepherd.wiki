@@ -1,4 +1,4 @@
-# How do I add code to shepherd?
+# How do I add code to Shepherd?
 Shepherd uses [GitFlow](https://datasift.github.io/gitflow/IntroducingGitFlow.html). That basically means you never directly commit to master / dev.
 
 ## Where do I put new code?
