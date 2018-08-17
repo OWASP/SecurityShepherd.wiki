@@ -6,8 +6,8 @@
 call moduleCreate('theModuleName', 'lesson/challenge', 'moduleCategory', true/false, 'theModuleSolution');
 ```
 
-moduleCategory \- Defined by user and groups together levels. If the Category already exists, use it (Case Sensitive)  
-theModuleSolution \- hard coded expected result or null with no single quotes.
+moduleCategory \- Defined by user and groups together levels. If the Category already exists, use it (Case Sensitive)    
+theModuleSolution \- hard coded expected result or null with no single quotes.  
 true/false \- Is the key hardcoded into the level or not?
 
 2. The procedure will return a hash, the stored moduleSolution, the ModuleName Translation Key and the ModuleCaegory Translation Key. If you left the moduleSolution as null, the returned value is now the answer for your module. Make note of the Hash \- referred to as level hash as well as the Translation Keys
