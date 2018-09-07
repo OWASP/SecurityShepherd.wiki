@@ -1,0 +1,35 @@
+## Prerequisites 
+* Git
+* Maven
+* Docker
+* Docker-Compose
+
+### Install
+```sudo apt install git maven docker docker-compose```
+
+## Working with Docker
+1. Firstly run maven (```mvn```) to generate the WAR and HTTPS Cert. 
+2. Then run ```docker-compose``` to bring up the environment. 
+
+* ```mvn -Pdocker clean install -DskipTests```
+* ```docker-compose up```
+
+Note: All environment variables can be configured and set in dotenv ```.env``` file in the root dir.
+
+To rebuild everything again
+* ```mvn -Pdocker clean install -DskipTests```
+* ```docker-compose build```
+* ```docker-compose up```
+ 
+To rebuild only docker
+* ```docker-compose build```
+* ```docker-compose up```
+
+To shutdown the environment
+* ```docker-compose stop```
+
+To start the environment 
+* ```docker-compose start```
+
+To wipe the environment (delete everything)
+* ```docker-compose down```
