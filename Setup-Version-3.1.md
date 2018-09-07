@@ -14,7 +14,7 @@
 * ```mvn -Pdocker clean install -DskipTests```
 * ```docker-compose up```
 
-To get your terminal back and not tail the logs issue a -d ```docker-compose up -d```
+To get your terminal back (don't tail the logs) issue a -d ```docker-compose up -d```
 
 Note: All environment variables can be configured in dotenv ```.env``` file in the root dir.
 
