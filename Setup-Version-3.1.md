@@ -3,9 +3,15 @@
 * Maven
 * Docker
 * Docker-Compose
+* JDK
 
 ### Install
-```sudo apt install git maven docker docker-compose```
+```sudo apt install git maven docker docker-compose default-jdk```
+
+### Clone the repo
+```git clone https://github.com/OWASP/SecurityShepherd.git```
+
+```cd``` into the directory where you cloned the repo
 
 ## Working with Docker
 1. Firstly run maven (```mvn```) to generate the WAR and HTTPS Cert. 
