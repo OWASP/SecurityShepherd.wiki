@@ -13,7 +13,7 @@
 
 ```cd``` into the directory where you cloned the repo
 
-## Working with Docker
+## Docker (Linux Host)
 1. Firstly run maven (```mvn```) to generate the WAR and HTTPS Cert. 
 2. Then run ```docker-compose``` to bring up the environment. 
 
@@ -24,6 +24,7 @@ To get your terminal back (don't tail the logs) issue a -d ```docker-compose up 
 
 Note: All environment variables can be configured in dotenv ```.env``` file in the root dir.
 
+### Working with docker-compose
 To rebuild everything again
 * ```mvn -Pdocker clean install -DskipTests```
 * ```docker-compose build```
