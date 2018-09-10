@@ -16,6 +16,7 @@
 ## Docker (Linux Host)
 1. Firstly run maven (```mvn```) to generate the WAR and HTTPS Cert. 
 2. Then run ```docker-compose``` to bring up the environment. 
+3. Open a browser and type ```localhost``` in the address bar from the host machine running docker. To hit Security Shepherd from a remote machine use the IP or hostname of the host machine.
 
 * ```mvn -Pdocker clean install -DskipTests```
 * ```docker-compose up```
