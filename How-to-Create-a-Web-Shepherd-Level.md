@@ -60,28 +60,27 @@ Use These Steps to Create your Level View
   
 # How to Make a Controller  
 The controller of a level is the brain of a level. This is most likely going to be the logic which the users will be attempting to exploit. To create this, use the following steps;  
-1. Open the Directory owaspSecurityShepherd\SecurityShepherdCore\src\servlets\module  
+1. Open the Directory src/main/java/servlets/module  
 2. Open the file ModuleServletTemplate.java  
-3. Update the `moduleName`, `moduleHash` and `moduleResult` to match your DB settings.   
+3. Update the `moduleName`, `moduleHash` and `moduleResult` to match the database procedure output.   
 4. Skip down to line 76, and add in the code you need to get the data submitted by the user in from the View portion of this level  
-5. If there is any text you want to display to the user please create a `.properties` file under i18 -> servlets -> challenge -> "appropriate category". Do not put text that will be displayed to the user into the servlet. For more information consult the [Adding a New Language to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
-6. You can access the model from here as well, the template covers how, but the next section of this wiki will detail how to create it.   
-7. If you wish to return user specific keys (Recommended wherever possible) use the template example.  
-8. If your level has a hardcoded key make sure it is the same in the level as it is in the DB. Also ensure the hardcoded flag is set in the module database entry in the core database.  
-9. Once you have finished coding and your logic is sound, open the owaspSecurityShepherd\SecurityShepherdCore\site\WEB\-INF directory  
-10. Add the following infrormation to the XML file, updating the `levelhash` to the module level hash, `ServletClassName` to the servlet class name and "challenges" to "lessons" if necessary;   
+5. If there is any text you want to display to the user please add it to the i18n/servlets files where appropriate.  `.properties` file under. All text that will be displayed to the user should be stored in that file. 
+6. If you wish to return user specific keys (Recommended wherever possible) use the template example.  
+7. Once you have finished coding and your logic is sound, open the src/main/webapp/WEB\-INF/web.xml directory  
+8. Add the following information to the XML file, updating the `levelhash` to the module level hash, `ServletClassName` to the servlet class name and "challenges" to "lessons" if necessary;   
 
-> \<servlet\>  
-> 	\<servlet\-name\>/challenges/`levelhash`\</servlet\-name\>  
-> 	\<servlet\-class\>servlets.module.challenge.`ServletClassName`\</servlet\-class\>  
-> \</servlet\>  
-> 	\<servlet\-mapping\>   
-> 	\<servlet\-name\>/challenges/`levelhash`\</servlet-name\>  
-> 	\<url\-pattern\>/challenges/`levelhash`\</url\-pattern\>  
-> \</servlet\-mapping\>
+```xml
+<servlet>  
+<servlet-name>/challengeslevelhash</servlet-name>  
+<servlet-class>servlets.module.challenge.ServletClassName</servlet-class>  
+</servlet>  
+<servlet-mapping>   
+<servlet-name>/challenges/levelhash</servlet-name>  
+<url-pattern>/challenges/levelhash</url-pattern>  
+</servlet-mapping>
+```
   
-  
-11. After adding this information you can now test your Servlet. If you get a 404 error when trying to access the servlet please verify the values you entered in the web.xml match the resource your browser is trying to call.
+9. After adding this information you can now test your Servlet. If you get a 404 error when trying to access the servlet please verify the values you entered in the web.xml match the resource your browser is trying to call.
   
   
        
