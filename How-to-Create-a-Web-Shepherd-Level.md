@@ -48,14 +48,13 @@ The .properties holds all the text that you display to your user on the webpage.
 To find your language use this [ISO 639-1 Codes] (https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes). The keys in the properties file should remain the same where the values are the translation of the English text.
 
 Use These Steps to Create your Level View  
-3. Fill in the `levelName` parameter which is the name that will be entered into the logs as players access it. This should be in English.
-4. You must go to the [Create a Level Entry](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Create-New-Shepherd-Level-Entry) wiki page to get the `levelHash` parameter information. Put this hash value into the `levelHash` string.
-5. Once you have the levelHash you can now create the properties file by firstly locating the i18n folder under src.
-6. Depending on whether you level is a lesson or a challenge create a file under that package. The structure breaks down further into level categories. So for instance if you're creating an XSS level put your file under the XSS package. The file name should be the levelHash, if you have a translation from Englsih see this guide on creating a translation properties file https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd
-6. If your .jsp is going to call a Controller on the web server, you can uncomment the form/javascript examples on how to do so starting at line 69 (This is unlikely to be necessary if you are making a mobile level)  
-7. When calling a Servlet take a note of what URL you are defining the javascript ajax call. You will need to use this in the servlet\-mapping stage  
-8. When you have completed the view save the file as the `levelHash`.jsp (The hash you recovered from step 4) and put it in the Challenge or Lesson directory depending on which you have defined in step 4.  
-9. All the text in your level should be stored in the corresponding properties file. Your JSP should contain the .properties file key e.g. `bundle.getString("title.question.xss")` which references the text value that will be displayed to the user please refer to this wiki page for information https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd
+1. In your JSP, Fill in the `levelName` parameter which is the name that will be entered into the logs as players access it. This should be in English.
+2. Put the level hash value noted earlier into the `levelHash` string variable.
+3. It's suggested you put the key / value pairs for your Strings into src/main/resources/i18n/lessons/lessons.properties or src/main/resources/i18n/challenges/challenges.properties. Each entry should be preceeded by your level's translation key (eg: sql.injection from above)
+4. Update the thei18nFileWithTheStrings string to the path of the i18n properties file eg: `i18n.challenges.challenges`
+5. If your .jsp is going to call a Controller on the web server, you can uncomment the form/javascript examples on how to do so starting at line 69  
+6. When calling a Servlet take a note of what URL you are defining the javascript ajax call. You will need to use this in the servlet\-mapping stage. This URL is recommended to be {levelHash}{optionalExtra} so it cannot be guessed. 
+7. All the text in your level should be stored in the corresponding properties file. Your JSP should contain the .properties file key e.g. `bundle.getString("injection.title.question")` which references the text value that will be displayed to the user please refer to this wiki page for information
      
   
   
