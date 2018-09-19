@@ -118,4 +118,4 @@ databasePassword=somePasswordHere
 **IF YOU MUST HAVE UPDATE PRIVILEGES ON YOUR SCHEMA FOR PLAYERS, PRACTISE EXTREME CAUTION AND BE AWARE OF RACE CONDITIONS** 
 
 # That's It
-If your stuck and unsure how to contribute please create a github issue so we can update this documentation
+If you're stuck and unsure how to contribute please create a github issue so we can update this documentation
