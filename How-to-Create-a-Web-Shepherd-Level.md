@@ -107,9 +107,9 @@ GRANT SELECT ON `challengeSchemaName`.`challengeTableName` TO `creativeName`;
 5. Enter the following information into the file;  
 
 ```properties
-databaseConnectionURL=`challengeSchemaName`  
-databaseUsername=`creativeName`  
-databasePassword=`somePasswordHere`
+databaseConnectionURL=challengeSchemaName
+databaseUsername=creativeName 
+databasePassword=somePasswordHere
 ```
    
 6. Run the moduleSchemas.sql file on your database server
