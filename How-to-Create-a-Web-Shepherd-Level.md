@@ -87,26 +87,35 @@ The controller of a level is the brain of a level. This is most likely going to 
 # How to make a Model
   
   
-Model is the server side database. Follow these steps to make one and get your level to access it  
+Model is the server side database. This is where you will store any database information your level requires or even stored procedures if you prefer. Follow these steps to make one and get your level to access it  
   
-1. Open the owaspSecurityShepherd\SecurityShepherdCore\database\moduleSchemas.sql file   
+1. Open the src/main/resources/database/moduleSchemas.sql file   
 2. Add a mySql Schema to it containing your level's database structure 
 3. At the end of the file add a user with READ ONLY access like so;  
-  
-> DROP USER `creativeName`@'localhost';  
-> CREATE USER `creativeName`@'localhost' IDENTIFIED BY `somePasswordHere`;    
-> GRANT SELECT ON `challengeSchemaName`.`challengeTableName` TO `creativeName`;   
+
+```sql  
+DROP USER `creativeName`@'localhost';  
+CREATE USER `creativeName`@'localhost' IDENTIFIED BY `somePasswordHere`;
+-- Only grant the permissions required for your schema tables ONLY.
+-- If you are overly permissive it may be possible for a player to find information for other levels
+-- Do not grant UPDATE/DELETE in SQL Injection challenges as players could use this to update/delete critical level information
+GRANT SELECT ON `challengeSchemaName`.`challengeTableName` TO `creativeName`;
+```
+
    
-4. Then open the owaspSecurityShepherd\SecurityShepherdCore\site\WEB\-INF\challenges directory and create a .properties file (You will have to call this properties file in your controller)    
+4. Then open the src/main/webapp/WEB\-INF/challenges directory and create a .properties file (You will have to call this properties file in your controller)    
 5. Enter the following information into the file;  
-  
-> databaseConnectionURL=`challengeSchemaName`  
-> databaseUsername=`creativeName`  
-> databasePassword=`somePasswordHere`  
+
+```properties
+databaseConnectionURL=`challengeSchemaName`  
+databaseUsername=`creativeName`  
+databasePassword=`somePasswordHere`
+```
    
-6. Run the moduleSchemas.sql file on your database
-7. Build the Shepherd application
-8. You're level should now be calling the DB
+6. Run the moduleSchemas.sql file on your database server
+7. Your controller can now interact with your schema
      
-       
 **IF YOU MUST HAVE UPDATE PRIVILEGES ON YOUR SCHEMA FOR PLAYERS, PRACTISE EXTREME CAUTION AND BE AWARE OF RACE CONDITIONS** 
+
+# That's It
+If your stuck and unsure how to contribute please create a github issue so we can update this documentation
