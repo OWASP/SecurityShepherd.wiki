@@ -11,7 +11,7 @@ This wiki page will attempt to guide new Shepherd contributors in the effort of 
 This wiki page will detail how to craft all these aspects of a level in a step by step guide. 
 
 ## Setup Your Local Dev Environment
-Follow this [Dev Environment Creation Guide](tbd)
+Follow this [Dev Environment Creation Guide](https://github.com/OWASP/SecurityShepherd/wiki/Create-a-Security-Shepherd-Dev-Environment)
 
 ## Create Your Level in The Platform
 1. Open a console to your database instance
