@@ -12,13 +12,13 @@ cd SecurityShepherd
 
 ## Docker (Ubuntu Linux Host)
 ```console
-# Adds current user to the docker group (don't have to run docker with sudo)
+# Add current user to the docker group (don't have to run docker with sudo)
 sudo gpasswd -a $USER docker
 
-# runs maven to generate the WAR and HTTPS Cert.
+# Run maven to generate the WAR and HTTPS Cert.
 mvn -Pdocker clean install -DskipTests
 
-# build the docker images, docker network and bring up the environment
+# Build the docker images, docker network and bring up the environment
 docker-compose up
 ```
 
@@ -30,9 +30,9 @@ secshep_tomcat | 24-Sep-2018 14:01:25.646 INFO [main] org.apache.catalina.startu
 ```
 
 Open up an Internet Browser & type in the address bar;
-```console
-localhost
-```
+
+[locahost](http://localhost)
+
 
 ## Additional Notes
 * To get your terminal back when running docker-compose (don't tail the logs) issue a -d ```docker-compose up -d```
@@ -45,9 +45,7 @@ localhost
 ```console
 mvn -Pdocker clean install -DskipTests
 
-docker stop secshep_tomcat
-
-docker rm secshep_tomcat
+docker rm -f secshep_tomcat
 
 docker-compose build web
 
