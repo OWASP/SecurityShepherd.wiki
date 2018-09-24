@@ -38,6 +38,7 @@ localhost
 * To get your terminal back when running docker-compose (don't tail the logs) issue a -d ```docker-compose up -d```
 * All environment variables can be configured in dotenv ```.env``` file in the root dir.
 
+
 ## Working with docker-compose
 
 ### Rebuild the WebApp
