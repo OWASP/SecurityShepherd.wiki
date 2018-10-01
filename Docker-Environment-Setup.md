@@ -11,6 +11,8 @@ cd SecurityShepherd
 ```
 
 ## Docker (Ubuntu Linux Host)
+
+### Initial Setup
 ```console
 # Add current user to the docker group (don't have to run docker with sudo)
 sudo gpasswd -a $USER docker
@@ -22,27 +24,10 @@ mvn -Pdocker clean install -DskipTests
 docker-compose up
 ```
 
-## Use the Application
-When you see the following in the console output the application is ready to use!
+### Update the web application
 
-```
-secshep_tomcat | 24-Sep-2018 14:01:25.646 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 7987 ms
-```
-
-Open up an Internet Browser & type in the address bar;
-
-[locahost](http://localhost)
-
-
-## Additional Notes
-* To get your terminal back when running docker-compose (don't tail the logs) issue a -d ```docker-compose up -d```
-* All environment variables can be configured in dotenv ```.env``` file in the root dir.
-
-
-## Working with docker-compose
-
-### Rebuild the WebApp
 ```console
+# When you have code changes you can view them by updating the web app
 mvn -Pdocker clean install -DskipTests
 
 docker rm -f secshep_tomcat
@@ -52,26 +37,72 @@ docker-compose build web
 docker-compose up
 ```
 
+## Use the Application
+Open up an Internet Browser & type in the address bar;
+
+[locahost](http://localhost)
+
+
+## Additional Notes
+* To get your terminal back when running docker-compose (don't tail the logs) issue a -d 
+```console 
+docker-compose up -d
+```
+* All environment variables can be configured in dotenv ```.env``` file in the root dir.
+
+## Security Shepherd through ```docker-compose```
+
+### Shutdown Containers
+```console
+# The web app
+docker-compose stop web
+
+# The db
+docker-compose stop db
+
+# Everything
+docker-compose stop
+```
+
+### Start Containers
+```console
+# The web app
+docker-compose start web
+
+# The db
+docker-compose start db
+
+# Everything
+docker-compose start
+```
+
 ### Rebuild everything
 ```console
 mvn -Pdocker clean install -DskipTests
+
+# WARNING - All data will be lost from database
+docker-compose down
 
 docker-compose build
 
 docker-compose up
 ```
 
-### Shutdown the environment
+### Remove the Containers
 ```console
-docker-compose stop
-```
+# Remove the web container
+docker-compose down web
 
-### Start the environment 
-```console
-docker-compose start
-```
+# WARNING - All data will be lost from the database
+docker-compose down db
 
-### Wipe the environment (delete everything)
-```console
+# WARNING - All data will be lost from the database
 docker-compose down
+```
+
+### Wipe everything
+```console
+# WARNING - All data will be lost from database
+# All Security Shepherd images will be wiped
+docker-compose down --rmi all
 ```
