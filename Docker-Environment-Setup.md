@@ -34,7 +34,7 @@ docker rm -f secshep_tomcat
 
 docker-compose build web
 
-docker-compose up
+docker-compose up -d
 ```
 
 ## Use the Application
