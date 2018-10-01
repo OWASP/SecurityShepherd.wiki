@@ -78,13 +78,17 @@ docker-compose start
 
 ### Rebuild everything
 ```console
+# Build the WAR & generate the TLS cert
 mvn -Pdocker clean install -DskipTests
 
-# WARNING - All data will be lost from database
+# WARNING - All data will be lost from the database
+# remove all docker containers
 docker-compose down
 
+# build the environment
 docker-compose build
 
+# bring the environment up
 docker-compose up
 ```
 
@@ -94,9 +98,11 @@ docker-compose up
 docker-compose down web
 
 # WARNING - All data will be lost from the database
+# Remove the web container
 docker-compose down db
 
 # WARNING - All data will be lost from the database
+# Remove the web container
 docker-compose down
 ```
 
