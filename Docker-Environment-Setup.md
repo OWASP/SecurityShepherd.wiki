@@ -76,6 +76,18 @@ docker-compose start db
 docker-compose start
 ```
 
+### Rebuild Web App
+```console
+# When you have code changes you can view them by updating the web app
+mvn -Pdocker clean install -DskipTests
+
+docker rm -f secshep_tomcat
+
+docker-compose build web
+
+docker-compose up -d
+```
+
 ### Rebuild everything
 ```console
 # Build the WAR & generate the TLS cert
@@ -95,14 +107,14 @@ docker-compose up
 ### Remove the Containers
 ```console
 # Remove the web container
-docker-compose down web
+docker rm -f secshep_tomcat
 
 # WARNING - All data will be lost from the database
-# Remove the web container
-docker-compose down db
+# Remove the database container
+docker rm -f secshep_mysql
 
 # WARNING - All data will be lost from the database
-# Remove the web container
+# Remove all containers
 docker-compose down
 ```
 
