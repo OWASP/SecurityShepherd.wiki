@@ -40,7 +40,11 @@ docker-compose up -d
 ## Use the Application
 Open up an Internet Browser & type in the address bar;
 
-[locahost](http://localhost)
+* [localhost](http://localhost)
+ 
+To login use the following credentials (you will be asked to update after login);
+* username: ```admin```
+* password: ```password```
 
 
 ## Additional Notes
