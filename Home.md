@@ -16,14 +16,14 @@ Welcome!
 
 # Start Coding  
 
-[Fork and Make Pull Requests!](https://github.com/OWASP/SecurityShepherd/wiki/Contributing-To-Shepherd-Code)  
-Contact [mark.denihan@owasp.org](mailto:mark.denihan@owasp.org) for contributor access   
+[Fork and Make Pull Requests!](https://github.com/OWASP/SecurityShepherd/wiki/Contributing-To-Shepherd-Code)     
 [How to Make a Level](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level)  
 [Create your Web App Dev Environment](https://github.com/OWASP/SecurityShepherd/wiki/Create-a-Security-Shepherd-Dev-Environment)
 [Setting up Mobile Development Environment on Windows](https://github.com/OWASP/SecurityShepherd/wiki/Setup-Mobile-Development-Environment-on-Windows)    
 [Converting Pages to Support Translation](https://github.com/OWASP/SecurityShepherd/wiki/Converting-Pages-to-Support-Translation)  
-[Add New Lanaguage Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
+[Add New Language Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
+Make an Issue for any Bugs you have found  
   
-# Customise  
+# Customize  
   
 [How to Reskin Shepherd](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-To-Reskin-Shepherd)  
