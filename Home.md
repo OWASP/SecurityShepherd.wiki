@@ -21,7 +21,7 @@ Welcome!
 [Create your Web App Dev Environment](https://github.com/OWASP/SecurityShepherd/wiki/Create-a-Security-Shepherd-Dev-Environment)  
 [Setting up Mobile Development Environment on Windows](https://github.com/OWASP/SecurityShepherd/wiki/Setup-Mobile-Development-Environment-on-Windows)  
 [Converting Pages to Support Translation](https://github.com/OWASP/SecurityShepherd/wiki/Converting-Pages-to-Support-Translation)  
-[Add New Language Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)
+[Add New Language Translation to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)  
 Make an Issue for any Bugs you have found  
   
 # Customize  
