@@ -1,6 +1,4 @@
-Welcome!
-
-# Download
+# Downloading
 
 [Security Shepherd Github](https://github.com/OWASP/SecurityShepherd/releases)
 
@@ -14,7 +12,7 @@ Welcome!
 # Upgrading  
 [Upgrade Security Shepherd V3.0 to V3.1](https://github.com/OWASP/SecurityShepherd/wiki/Upgrading-Shepherd-3.0-to-3.1)
 
-# Start Coding  
+# Coding  
 
 [How to Contribute Code](https://github.com/OWASP/SecurityShepherd/wiki/Contributing-To-Shepherd-Code)  
 [Report Issues for any Bugs you have found or Features you would like](https://github.com/OWASP/SecurityShepherd/issues)    
@@ -24,6 +22,6 @@ Welcome!
 [Add New Language to Shepherd](https://github.com/OWASP/SecurityShepherd/wiki/Adding-a-new-Language-to-Shepherd)  
 [Converting Pages to Support Translation](https://github.com/OWASP/SecurityShepherd/wiki/Converting-Pages-to-Support-Translation)  
   
-# Customize  
+# Customizing  
   
 [How to Reskin Shepherd](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-To-Reskin-Shepherd)  
