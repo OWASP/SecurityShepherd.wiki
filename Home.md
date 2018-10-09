@@ -1,6 +1,6 @@
 # Downloading
 
-[Security Shepherd Github](https://github.com/OWASP/SecurityShepherd/releases)
+[Security Shepherd Downloads](https://github.com/OWASP/SecurityShepherd/releases)
 
 # Setting Up
 [VM Setup](https://github.com/OWASP/SecurityShepherd/wiki/Using-the-Shepherd-VM)  
