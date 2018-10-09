@@ -12,7 +12,7 @@ Welcome!
 [Android Debug Bridge Setup](https://github.com/markdenihan/owaspSecurityShepherd/wiki/Connecting-the-Android-Debug-Bridge-to-the-Mobile-VM)  
 
 # Upgrading  
-[Update Security Shepherd V2.4 to V3.0 without Data Loss](https://github.com/OWASP/SecurityShepherd/wiki/Upgrading-Shepherd-2.4-to-3.0)
+[Upgrade Security Shepherd V3.0 to V3.1](https://github.com/OWASP/SecurityShepherd/wiki/Upgrading-Shepherd-3.0-to-3.1)
 
 # Start Coding  
 
