@@ -4,7 +4,8 @@ Welcome!
 
 [Security Shepherd Github](https://github.com/OWASP/SecurityShepherd/releases)
 
-# Setting Up  
+# Setting Up
+[VM Setup](https://github.com/OWASP/SecurityShepherd/wiki/Using-the-Shepherd-VM)  
 [Docker Setup](https://github.com/OWASP/SecurityShepherd/wiki/Docker-Environment-Setup)
 [Manual Setup](https://github.com/OWASP/SecurityShepherd/wiki/Manual-Shepherd-Setup)   
 [Mobile Virtual Device Setup](https://www.youtube.com/watch?t=5&v=yppMkJRp4pk)  
