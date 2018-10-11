@@ -122,9 +122,9 @@ chmod 644 /opt/apache-tomcat-8.5.34/conf/server.xml
 ```
 sudo rm -R /opt/apache-tomcat-8.5.34/webapps/*
 ```
-5. Download the Security Shepherd WAR file from [the manual pack](https://github.com/OWASP/SecurityShepherd/releases/download/untagged-0bdbfd96a562a0151b40/owaspSecurityShepherd_v3.1_ManualPack.zip)  and extract it
+5. Download the Security Shepherd WAR file from [the manual pack](https://github.com/OWASP/SecurityShepherd/releases/download/v3.1/owaspSecurityShepherd_v3.1_ManualPack.zip)  and extract it
 ```
-wget https://github.com/OWASP/SecurityShepherd/releases/download/untagged-0bdbfd96a562a0151b40/owaspSecurityShepherd_v3.1_ManualPack.zip
+wget https://github.com/OWASP/SecurityShepherd/releases/download/v3.1/owaspSecurityShepherd_v3.1_ManualPack.zip
 unzip owaspSecurityShepherd_v3.1_ManualPack.zip
 ```
 6. Ensure that ROOT.war file is owned by tomcat
