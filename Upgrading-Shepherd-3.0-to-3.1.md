@@ -111,8 +111,8 @@ If everything was successful when you navigate to < MachineIP >:8080 you should 
 
 ## Install and Configure Security Shepherd WAR file
 Once Tomcat 8 has been installed it must be configured to use HTTPS (this is a security application after all).
-1. Download the Server Config Example from <here>
-2. Edit this example on line X and update the keystore and XXXX values to the path of X and Y
+1. Download the Server Config Example from [here](https://github.com/OWASP/SecurityShepherd/blob/master/src/setupFiles/tomcatShepherdSampleServer.xml)
+2. Edit this example on line 87 and update the `keystoreFile` and `keystorePass` values to the path of the `keystore file` and `shepherd` (or your original keystore passphrase)
 3. Replace `server.xml` in `/opt/apache-tomcat-8.5.34/conf/` with configuration from step 2.
 4. Ensure the server.xml permissions are correct. 
 ```
@@ -122,12 +122,14 @@ chmod 644 /opt/apache-tomcat-8.5.34/conf/server.xml
 ```
 sudo rm -R /opt/apache-tomcat-8.5.34/webapps/*
 ```
-5. Download the Security Shepherd WAR file from HERE or use the following command
+5. Download the Security Shepherd WAR file from [the manual pack](https://github.com/OWASP/SecurityShepherd/releases/download/untagged-0bdbfd96a562a0151b40/owaspSecurityShepherd_v3.1_ManualPack.zip)  and extract it
 ```
-wget https://github.com/OWASP/SecurityShepherd...
+wget https://github.com/OWASP/SecurityShepherd/releases/download/untagged-0bdbfd96a562a0151b40/owaspSecurityShepherd_v3.1_ManualPack.zip
+unzip owaspSecurityShepherd_v3.1_ManualPack.zip
 ```
 6. Ensure that ROOT.war file is owned by tomcat
 ```
+cd owaspSecurityShepherd_v3.1_ManualPack/
 sudo chown tomcat:tomat ROOT.war
 ```
 7. Place ROOT.war in the `webapps` directory of Tomcat 8
