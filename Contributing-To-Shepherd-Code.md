@@ -16,7 +16,7 @@ Install ZenHub for your browser and click the ZenHub tab that will appear in thi
 5. *QA Review* - Issues that have pull requests and require review / approval
 6. *Closed* - Item is Done
 
-## How do I setup my dev environment
+## How do I setup my dev environment?
 [Like This](https://github.com/OWASP/SecurityShepherd/wiki/Create-a-Security-Shepherd-Dev-Environment)
 
 ## Is there a Definition of Done?
