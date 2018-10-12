@@ -2,7 +2,7 @@
 Shepherd uses [GitFlow](https://datasift.github.io/gitflow/IntroducingGitFlow.html). That basically means you never directly commit to master / dev.
 
 ## Where do I put new code?
-To add a new feature or fix a bug in Shepherd, create a fork or branch from the [dev branch](ttps://github.com/OWASP/SecurityShepherd/tree/dev). When you're branch is complete and your JUnit's have been created / run clear, create a pull request to merge your branch into dev. Squash your commits if you like, if you don't that will be done be at merge. 
+To add a new feature or fix a bug in Shepherd, create a fork or branch from the [dev branch](https://github.com/OWASP/SecurityShepherd/tree/dev). When you're branch is complete and your JUnit's have been created / run clear, create a pull request to merge your branch into dev. Squash your commits if you like, if you don't that will be done be at merge. 
 
 ## What should I call my branch?
 If you're working on an issue from the backlog, call your branch dev#{issueNumber}
@@ -15,6 +15,9 @@ Install ZenHub for your browser and click the ZenHub tab that will appear in thi
 4. *In Progess* - Items that are currently being worked
 5. *QA Review* - Issues that have pull requests and require review / approval
 6. *Closed* - Item is Done
+
+## How do I setup my dev environment
+[Like This](https://github.com/OWASP/SecurityShepherd/wiki/Create-a-Security-Shepherd-Dev-Environment)
 
 ## Is there a Definition of Done?
 *Work in Progess*  
