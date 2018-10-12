@@ -11,7 +11,7 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 2. Java JDK
 3. [Tomcat 8.5](https://tomcat.apache.org/download-80.cgi) (Zip Recommended) 
 4. git
-5. A MySQL 5.5 instance
+5. A MySQL 5.7 instance
 
 # Setting Up
 1. Use git to pull down the dev branch
