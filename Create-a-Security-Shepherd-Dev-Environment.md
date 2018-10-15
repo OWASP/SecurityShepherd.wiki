@@ -24,7 +24,7 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 8. Once created, right click the server and go to Add and Remove
 9. Add the Security Shepherd Application
 10. Right click the server and Start it
-11. Go to http://127.0.0.1:8080 (Or your server setting)
+11. Go to http://127.0.0.1:8080/owaspSecurityShepherd (Or your server setting)
 12. You will see the Setup Wizard for Security Shepherd
 13. Add your MySQL details to this (Ensure the user will have access from your application server's domain name / ip)
 14. Click Submit
