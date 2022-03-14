@@ -31,7 +31,7 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 15. Your dev environment is done. As you update code in eclipse it will be automatically deployed to tomcat instantly.
 
 
-# Using docker as a database (depends on issue #596)
+# Using docker as a database (depends on [#596](https://github.com/OWASP/SecurityShepherd/issues/596))
 1. Edit `.env` file
 - `DB_SERVER_IP=0.0.0.0`
 - `DB_BIND_ADDRESS=0.0.0.0`
