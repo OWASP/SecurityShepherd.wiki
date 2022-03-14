@@ -8,7 +8,7 @@ There are a number of ways you can setup a Shepherd Dev Environment;
 This guide will show you how to create an Eclipse IDE Dev environment. The prerequisites are;
 
 1. [Eclipse for Java EE Developers](https://www.eclipse.org/downloads/packages/release/2018-09/r/eclipse-ide-java-ee-developers)
-2. Java JDK
+2. Java JDK 8
 3. [Tomcat 8.5](https://tomcat.apache.org/download-80.cgi) (Zip Recommended) 
 4. git
 5. A MySQL 5.7 instance
@@ -29,3 +29,12 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 13. Add your MySQL details to this (Ensure the user will have access from your application server's domain name / ip)
 14. Click Submit
 15. Your dev environment is done. As you update code in eclipse it will be automatically deployed to tomcat instantly.
+
+
+# Using docker as a database (depends on issue #596)
+1. Edit `.env` file
+- `DB_SERVER_IP=0.0.0.0`
+- `DB_BIND_ADDRESS=0.0.0.0`
+2. Edit `SecurityShepherd/src/test/java/testUtils/TestProperties.java`
+- `createMysqlResource("<IP_of_Docker_Server>", 3306, "core", "root", "CowSaysMoo");`
+- `createMongoResource("<IP_of_Docker_Server>", 27017, "shepherdGames", 10000, 0, 30000);`
