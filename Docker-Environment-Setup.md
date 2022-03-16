@@ -47,10 +47,30 @@ To login use the following credentials (you will be asked to update after login)
 * password: ```password```
 
 
-## Modifying the environment
-* The project contains a `.env` file. This file contains environment variables that you can set for the docker-compose set up. 
+## The environment
+The project contains a `.env` file. This file contains environment variables that you can set for the docker-compose set up. 
 
-### Examples
+
+`docker-compose` creates
+
+- x3 images
+1) owasp/security-shepherd_mariadb (database)
+2) owasp/security-shepherd  (application)
+3) owasp/security-shepherd_mongo (for the NoSQL levels)
+
+- x3 containers 
+1) secshep_mariadb (database)
+2) secshep_tomcat (application)
+3) secshep_mongo (for the NoSQL levels)
+
+- x4 volumes
+1) securityshepherd_conf (application configuration for tomcat)
+2) securityshepherd_data (the database data i.e. user progress etc.)
+3) securityshepherd_mongoconfig (created by base image - not used)
+4) securityshepherd_mongodata (created by base image -not used)
+
+
+### Modifying the environment
 
 #### Running the database on a different port
 
