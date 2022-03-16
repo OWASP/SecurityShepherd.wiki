@@ -1,7 +1,7 @@
 ## Prerequisites 
 ```console
 # Install pre-reqs
-sudo apt install git maven docker docker-compose default-jdk
+sudo apt install git maven docker docker-compose openjdk-8-jdk
 
 # Clone the github repository
 git clone https://github.com/OWASP/SecurityShepherd.git
@@ -10,7 +10,7 @@ git clone https://github.com/OWASP/SecurityShepherd.git
 cd SecurityShepherd
 ```
 
-## Docker (Ubuntu Linux Host)
+## Docker (Running on Ubuntu)
 
 ### Initial Setup
 ```console
@@ -47,12 +47,45 @@ To login use the following credentials (you will be asked to update after login)
 * password: ```password```
 
 
+## Modifying the environment
+* The project contains a `.env` file. This file contains environment variables that you can set for the docker-compose set up. 
+
+### Examples
+
+#### Running the database on a different port
+
+Change the value `DB_PORT` in the `.env` file to whatever you want e.g. `DB_PORT=3312`
+Once you issue `docker-compose up` it'll expose the database on port 3312. 
+
+Example when running `docker ps`
+
+```
+CONTAINER ID   IMAGE                             COMMAND                  CREATED         STATUS         PORTS                       NAMES
+
+ebc53c7fc3b0   owasp/security-shepherd_mariadb   "docker-entrypoint.s…"   6 seconds ago   Up 5 seconds 127.0.0.1:3312->3306/tcp     secshep_mariadb
+```
+
+Test login with mysql client
+`mysql -u root -pCowSaysMoo  -P 3312`
+
+
+#### Accessing the database running on a VM
+For developers on Windows or Mac they'll need to run docker on a VM. In this case you may want to expose the database when developing to your local environment. 
+
+You should change the values `DB_SERVER_IP` and `DB_BIND_ADDRESS` to `0.0.0.0` e.g.
+
+```
+DB_SERVER_IP=0.0.0.0
+DB_BIND_ADDRESS=0.0.0.0
+```
+
+Then issue `docker-compose up`
+
 ## Additional Notes
 * To get your terminal back when running docker-compose (don't tail the logs) issue a -d 
 ```console 
 docker-compose up -d
 ```
-* All environment variables can be configured in dotenv ```.env``` file in the root dir.
 
 ## Security Shepherd through ```docker-compose```
 
