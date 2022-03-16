@@ -161,6 +161,11 @@ docker-compose build
 docker-compose up
 ```
 
+### List the volumes
+```console
+docker volume ls
+```
+
 ### Remove the Containers
 ```console
 # Remove the web container
@@ -170,7 +175,6 @@ docker rm -f secshep_tomcat
 # Remove the database container
 docker rm -f secshep_mysql
 
-# WARNING - All data will be lost from the database
 # Remove all containers
 docker-compose down
 ```
