@@ -25,3 +25,4 @@
 # Customizing  
   
 [How to Reskin Shepherd](https://github.com/markdenihan/owaspSecurityShepherd/wiki/How-To-Reskin-Shepherd)  
+[How to Utilise Let's Encrypt with Docker](https://github.com/OWASP/SecurityShepherd/wiki/How-to-Utilise-Let's-Encrypt-with-Docker)
