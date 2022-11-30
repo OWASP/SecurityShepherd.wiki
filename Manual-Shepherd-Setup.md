@@ -2,7 +2,7 @@
 
 You need to have the following things installed and setup locally before Setting up Shepherd;
 1. [Tomcat Server 8.5](https://tomcat.apache.org/download-80.cgi) (Recommended to [configure SSL](https://tomcat.apache.org/tomcat-8.0-doc/ssl-howto.html) connections as well)
-2. [MySQL Server 5.5](https://dev.mysql.com/downloads/mysql/5.5.html) (Create an admin shepherd user as well)
+2. MariaDb Server 10.6 (Create an admin shepherd user as well)
 
 # The Shepherd Setup
 
