@@ -11,7 +11,7 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 2. Java JDK 8
 3. [Tomcat 8.5](https://tomcat.apache.org/download-80.cgi) (Zip Recommended) 
 4. git
-5. A MySQL 5.7 instance
+5. A MariaDB 10.6 instance
 
 # Setting Up
 1. Use git to pull down the dev branch
@@ -26,7 +26,7 @@ This guide will show you how to create an Eclipse IDE Dev environment. The prere
 10. Right click the server and Start it
 11. Go to http://127.0.0.1:8080/owaspSecurityShepherd (Or your server setting)
 12. You will see the Setup Wizard for Security Shepherd
-13. Add your MySQL details to this (Ensure the user will have access from your application server's domain name / ip)
+13. Add your MariaDB details to this (Ensure the user will have access from your application server's domain name / ip)
 14. Click Submit
 15. Your dev environment is done. As you update code in eclipse it will be automatically deployed to tomcat instantly.
 
