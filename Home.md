@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**, where it is reviewed and updated with the code.
+>
+> The new site describes Security Shepherd 4.0, which is in development. Until 4.0 is released, the pages below still cover 3.1. After that, they'll be replaced by links to the new site, and the wiki will be turned off. Progress is tracked in [#1070](https://github.com/OWASP/SecurityShepherd/issues/1070).
+
 # Downloading
 
 [Security Shepherd Downloads](https://github.com/OWASP/SecurityShepherd/releases)
