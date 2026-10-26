@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**. This page describes older versions of Security Shepherd, and will be replaced by a link to the new site once 4.0 is released.
+
 Shepherd's skin can be customized by updating the relevant CSS files. There are two important ones you need to update;  
 
 1. [src/main/webapp/css/theCss.css](https://github.com/markdenihan/owaspSecurityShepherd/blob/master/src/main/webapp/css/theCss.css)  

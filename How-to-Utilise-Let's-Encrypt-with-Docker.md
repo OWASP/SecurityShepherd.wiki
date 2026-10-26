@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**. This page describes older versions of Security Shepherd, and will be replaced by a link to the new site once 4.0 is released.
+>
+> For 4.0, see [HTTPS certificate](https://github.com/OWASP/SecurityShepherd#https-certificate) in the README: the container now generates its own certificate, and you can replace it with yours.
+
 ## About
 [Let's Encrypt](https://letsencrypt.org/) is a nonprofit Certificate Authority providing TLS certificates. The following guide will demonstrate how to utilise this service to use a valid certificate within the application server instead of using the self signed certificate. 
 

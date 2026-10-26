@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**. This page describes older versions of Security Shepherd, and will be replaced by a link to the new site once 4.0 is released.
+>
+> For 4.0, see [Development workflow](https://owasp.github.io/SecurityShepherd/development-workflow/) and [Running tests](https://owasp.github.io/SecurityShepherd/testing/).
+
 # Creating a Security Shepherd Dev Environment
 There are a number of ways you can setup a Shepherd Dev Environment;
 

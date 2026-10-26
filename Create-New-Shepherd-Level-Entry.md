@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**. This page describes older versions of Security Shepherd, and will be replaced by a link to the new site once 4.0 is released.
+
 1. Build your level ([Help me build my level](https://github.com/OWASP/SecurityShepherd/wiki/How-to-Create-a-Web-Shepherd-Level))
 2. Open a securityShepherd core mysql instance (root / CowSaysMoo by default)
 2. Run the following procude, filling in the fields

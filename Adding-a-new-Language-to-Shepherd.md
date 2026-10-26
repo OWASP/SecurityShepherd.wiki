@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **This wiki is being retired.** The Security Shepherd documentation has moved to **https://owasp.github.io/SecurityShepherd/**. This page describes older versions of Security Shepherd, and will be replaced by a link to the new site once 4.0 is released.
+
 Translation is accomplished utilising the Java JSTL library under under `lib/jstl-1.2.jar` in which key value pairs are stored in `.properties` files within the i18n package in the Security Shepherd Project. The key remains the same across all `.properties` files and the value is the translation in a particular language.
 
 The language of the application is changed/set in the user's session in two ways;
